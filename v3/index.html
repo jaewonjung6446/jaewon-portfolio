@@ -57,9 +57,9 @@
     </figure>
     <ul class="changes" aria-label="바뀐 값">
       <li>
-        <span class="what">식재료 엔티티 1종 스파인 작업</span>
+        <span class="what">스파인 생성 1건 (원화 → 파츠·뼈·애니)</span>
         <span class="val"><s>약 1~2일</s><span class="est">체감</span><span class="to" aria-hidden="true">→</span><strong>11.1분</strong></span>
-        <span class="unit">생성 1건 중앙값(측정) · 옛 값은 담당자 체감 · 사람 검수 최대 약 15분 별도</span>
+        <span class="unit">생성 1건 중앙값(측정 94건) · 옛 값은 1종 수작업 체감 · 사람 검수 최대 약 15분 별도</span>
         <details class="ev"><summary>근거</summary><div class="evbody">파이프라인 값은 작업 로그에서 직접 센 요청부터 완료까지의 시간입니다(94건, 최대 51.2분). 수작업 1~2일과 검수 15분은 담당자 체감·전언이고 측정값이 아닙니다. 단위가 달라 몇 배라고 말하지 않습니다.</div></details>
       </li>
       <li>
@@ -69,10 +69,10 @@
         <details class="ev"><summary>근거</summary><div class="evbody">요청 글의 작성 시각과 그 건을 고친 첫 커밋의 작성 시각을 짝지었습니다. 커밋 메시지가 요청과 분명히 맞는 건만 셌습니다. 표본이 작고 요청 크기도 달라 배수로 환산하지 않습니다. <a href="#ruby-team">자세히</a></div></details>
       </li>
       <li>
-        <span class="what">플레이 테스트 동시 실행</span>
-        <span class="val"><s>창 1개</s><span class="to" aria-hidden="true">→</span><strong>창 8개</strong></span>
-        <span class="unit">가장 긴 판 8창 × 61분, 하이쿠 300번에 약 $0.63</span>
-        <details class="ev"><summary>근거</summary><div class="evbody">이전에는 사람이 게임 창 1개를 직접 조작했고 시간 기록은 없습니다. 자동 플레이는 대부분 1일차, 가장 긴 판도 2일차까지만 다뤘습니다. <a href="#ruby-qa">자세히</a></div></details>
+        <span class="what">팀원 호출로 루비가 만든 커밋</span>
+        <span class="val"><strong>31개</strong><span class="to" aria-hidden="true">·</span><strong>되돌림 0</strong></span>
+        <span class="unit">게임 19 · 데이터 12 · 11/23~12/3, 팀원 4명 15건</span>
+        <details class="ev"><summary>근거</summary><div class="evbody">같은 기간 제 커밋의 3분의 2쯤입니다. git revert로 되돌린 커밋은 없고, 보고 글의 잘못된 용어를 정정한 것이 1건 있었습니다. <a href="#ruby-team">자세히</a></div></details>
       </li>
     </ul>
   </div>
@@ -492,22 +492,6 @@
         </div>
       </div>
 
-      <div class="step" id="ruby-qa">
-        <div class="tag try"><span>시도 1</span><p>화면 인식 QA</p></div>
-        <div class="body">
-          <h3>게임 창 여러 개를 동시에 자동 플레이했습니다</h3>
-          <p>처음에는 게임 코드 안에 자동 플레이 코드(이하 오토파일럿)를 넣고 창을 여러 개 띄워 시나리오를 나눴습니다. 10월 9일 루비가 빌드를 돌려 찾은 17건은 개선사항 시트에 올려 모두 고쳤습니다. 그런데 오토파일럿은 정해 둔 길만 가서, 가게·요리 선택·이벤트 같은 전투 밖 화면의 문제는 놓쳤습니다.</p>
-          <p>그래서 화면 인식 QA를 붙였습니다. 이미 본 화면은 기억과 규칙으로 넘기고, 처음 보는 화면만 하이쿠에게 보여 다음 행동과 이상 여부를 묻습니다. 행동은 마우스 대신 명령 파일로 보내서, QA가 도는 동안에도 제가 PC를 쓸 수 있었습니다.</p>
-          <figure><img src="../img/r2_qa_flow.webp" alt="화면 인식 QA 흐름도: 전투는 오토파일럿, 전투 밖은 화면 캡처와 하이쿠" width="1600" height="864" loading="lazy"><figcaption>전투는 게임 안 오토파일럿이, 전투 밖은 화면 캡처·글자 인식과 하이쿠가 맡습니다.</figcaption></figure>
-          <ul class="figs"><li><b>8창 × 61분</b><span>가장 긴 판, 하이쿠 300번 약 $0.63</span></li><li><b>87% → 27%</b><span>8창이 다 같이 서 있던 시간 비율</span></li><li><b>56건 중 약 7건</b><span>QA 후보 중 커밋으로 고친 것(대략값)</span></li></ul>
-          <details class="ev"><summary>근거</summary><div class="evbody">첫 8창 실행에서는 루프 하나가 하이쿠 답을 기다리는 동안 8창이 다 같이 서 있는 시간이 87%였습니다. 창마다 스레드를 나누고 같은 화면은 다른 창이 받은 답을 다시 쓰게 하자, 직후 2분 반 동안 분당 행동이 28번에서 66번으로 늘고 서 있는 시간은 27%로 줄었습니다. 짧은 구간에서 잰 값입니다. 요약이 남은 13판 합계는 실제 약 187분, 약 1,000 창·분, 하이쿠 611번, 약 $1.8입니다. 위 숫자는 실행 로그에서 다시 읽은 값입니다.</div></details>
-          <figure><img src="../img/r3_qa_examples.webp" alt="화면 인식 QA가 버그 후보와 함께 남긴 게임 장면 스크린샷 모음" width="1600" height="703" loading="lazy"><figcaption>화면 인식 QA가 남긴 장면. 버그를 기록할 때 장면을 같이 찍게 했습니다(316개 파일).</figcaption></figure>
-          <h4>결과를 냉정하게 보면</h4>
-          <p>13판의 이상·화면 버그 후보는 중복 포함 약 56건이었고, 커밋으로 고친 것이 확인되는 건 약 7건으로 대략 8건 중 1건입니다. 같은 문제의 반복과 오탐이 섞여 있어, 후보는 버그가 아니라 확인할 거리로 다뤘습니다. 끌어 옮길 수 있는 창을 '가림'으로 본 것이 오탐의 예입니다. 판 시간의 약 3/4이 전투라, 10월 11일의 8판은 모두 1일차를 넘지 못했습니다.</p>
-          <p class="note">화면 인식 QA는 10월 11일~17일에 집중 실험했고 그 뒤로는 돌리지 않았습니다. 11월 중순 작업용 SSD가 고장 나 QA 스크립트와 결과 폴더도 사라졌습니다. 화면 비교 방식은 정해 둔 창이 멈추거나 검게 비면 알리는 감시로 남겼습니다.</p>
-        </div>
-      </div>
-
       <div class="step" id="ruby-team">
         <div class="tag try"><span>시도 2</span><p>팀 요청 자동 반영</p></div>
         <div class="body">
@@ -527,6 +511,14 @@
           <p>루비는 이 답에 따라 단골 몫 보상 18줄을 4.9분 뒤 되돌렸습니다.</p>
           <h4>처음부터 완전 자동은 아니었습니다</h4>
           <p>10월 3일에 다른 담당자 앞으로 온 오류 보고를 가져가 "고쳤다"고 답했는데, 원인이 다른 곳이었습니다. 이 일을 계기로 버그가 아닌 개선안은 담당자에게 먼저 제안하게 했습니다. 저를 멘션한 글만 받고, 글 올리는 채널도 세 곳으로 묶었습니다. 11월 23일에는 한 요청을 한 세션·최대 3차례로 제한했고, 루비 글에는 표시를 붙여 자기 글을 다시 받지 않게 했습니다.</p>
+        </div>
+      </div>
+
+      <div class="step" id="ruby-qa">
+        <div class="tag try"><span>별도 실험</span><h3>화면 인식 QA</h3></div>
+        <div class="body">
+          <h3>게임 창 여러 개 동시 자동 플레이는 따로 정리했습니다</h3>
+          <p>게임 창 8개를 동시에 자동 플레이한 실험(10월 11일~17일)입니다. 버그 후보 약 56건 중 커밋으로 고친 것은 약 7건이었고, 지금은 돌리지 않습니다. <a href="qa.html">화면 인식 QA 실험 기록 보기 →</a></p>
         </div>
       </div>
 
