@@ -10,41 +10,41 @@
 <meta property="og:image" content="img/art/hero.webp">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">AI 제작 공정 포트폴리오</a>
+    <a class="brand" href="#top"><i class="dia" aria-hidden="true"></i>AI 제작 공정 포트폴리오</a>
     <nav>
       <a href="#top">요약</a>
-      <a href="#spine">스파인 자동화</a>
       <a href="#gallery">식재료 엔티티</a>
+      <a href="#spine">스파인 자동화</a>
       <a href="#ruby">루비</a>
       <a href="#dnf">던전앤파이터와의 연결</a>
     </nav>
   </div>
+  <div class="prog" aria-hidden="true"><span></span></div>
 </header>
 
 <main id="top">
 <!-- ===================== 첫 화면 ===================== -->
 <section class="hero">
-  <div class="wrap inner">
-    <div class="hrow">
-      <div class="htext">
+  <div class="wrap hgrid">
     <p class="kicker">던전앤파이터 AX팀 AI 엔지니어 지원 포트폴리오</p>
     <h1>반복되는 제작 작업을 AI 공정으로 바꾸고, 숫자로 확인했습니다</h1>
     <p class="lead">인디 게임 「이자카야 이자코자」 팀에서 게임 개발을 맡고 있습니다. 출시를 앞두고 막힌 두 곳, 스파인 애니 작업과 플레이 테스트·팀 요청 처리를 AI 공정으로 바꿨습니다. 어디까지 AI에 맡기고 어디서 사람이 멈춰 세울지는 제가 정했습니다.</p>
-
-      </div>
-    <figure class="art illu">
-      <img src="img/art/hero.webp" alt="일러스트: 종이 한 장이 여러 겹의 레이어로 떠오르고 선 뼈와 관절이 이어진 모습" width="1248" height="832">
-      <figcaption>AI 생성(Grok), 실제 결과물이 아닙니다</figcaption>
-    </figure>
-    </div>
-
-    <div class="stats">
+    <div class="stage">
+      <figure class="reel">
+        <img src="img/s_hero.gif" alt="버섯 그루터기 원화가 큐웬 레이어로 나뉘고 보정·뼈·애니까지 이어지는 과정 애니메이션" width="800" height="300" fetchpriority="high">
+        <figcaption>주 예시인 버섯 그루터기. 원화 한 장, 큐웬 레이어 분할, 보정·뼈·애니 순서입니다. 파이프라인 렌더이며 게임 화면 녹화가 아닙니다.</figcaption>
+      </figure>
+      <div class="stats">
       <div class="stat">
         <div class="what">식재료 엔티티 1종 스파인 작업</div>
         <div class="num"><span class="before">약 1~2일</span><span class="arrow">→</span><span class="after">11.1분</span></div>
@@ -64,21 +64,155 @@
         <details class="ev"><summary>근거</summary><div class="evbody">이전에는 사람이 게임 창 1개를 직접 조작했고 시간 기록은 없습니다. 자동 플레이는 대부분 1일차, 가장 긴 판도 2일차까지만 다뤘습니다. <a href="#ruby-qa">자세히</a></div></details>
       </div>
     </div>
-
-    <div class="projects">
-      <a class="pcard" href="#spine">
-        <div class="no">프로젝트 01</div>
-        <h3>스파인 자동화 파이프라인</h3>
-        <p>원화 한 장으로 파츠·뼈·애니까지 만듭니다. 식재료 엔티티 12종(원화 11장)의 애니 65개를 만들어 모두 게임에 넣었습니다.</p>
-        <span class="go">문제부터 보기</span>
-      </a>
-      <a class="pcard" href="#ruby">
-        <div class="no">프로젝트 02</div>
-        <h3>루비: 게임 제작 보조 에이전트</h3>
-        <p>Claude Code 위에 직접 만든 에이전트입니다. 팀원이 디스코드에서 부르면 구현·확인·커밋·보고까지 이어집니다.</p>
-        <span class="go">문제부터 보기</span>
-      </a>
     </div>
+    <nav class="pindex" aria-label="프로젝트">
+      <a class="prow" href="#spine">
+        <span class="pno">프로젝트 01</span>
+        <span class="pt"><b>스파인 자동화 파이프라인</b><span>원화 한 장으로 파츠·뼈·애니까지 만듭니다. 식재료 엔티티 12종(원화 11장)의 애니 65개를 만들어 모두 게임에 넣었습니다.</span></span>
+        <span class="go">문제부터 보기</span>
+      </a>
+      <a class="prow" href="#ruby">
+        <span class="pno">프로젝트 02</span>
+        <span class="pt"><b>루비: 게임 제작 보조 에이전트</b><span>Claude Code 위에 직접 만든 에이전트입니다. 팀원이 디스코드에서 부르면 구현·확인·커밋·보고까지 이어집니다.</span></span>
+        <span class="go">문제부터 보기</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================== 갤러리 ===================== -->
+<section class="proj showcase" id="gallery">
+  <div class="wrap">
+    <div class="shead">
+    <div><div class="no">프로젝트 01 · 적용 사례</div>
+    <h2>식재료 엔티티 12종, 애니 65개</h2></div>
+    <div class="sintro">
+    <p>게임 데이터의 식재료 엔티티는 6계열의 일반형·강화형 12종입니다. 공작새우는 일반·강화가 같은 원화라 원화는 11장입니다. 모두 스파인 4.2 파일로 아트 팀에 전달했고 모두 게임에 반영됐습니다. 종마다 근거 수준을 적었습니다.</p>
+    <ul class="clean note">
+      <li><span class="badge repo">저장소에서 확인</span> 게임 저장소의 커밋을 찾았고, 그 파일을 파이프라인 출력과 직접 비교했습니다.</li>
+      <li><span class="badge run">결과 폴더 확인</span> 파이프라인 결과 폴더와 아트 팀 전달 기록으로 확인했습니다. 저장소 파일과 직접 비교하지는 않았습니다.</li>
+    </ul>
+    <p class="note">GIF는 공격 계열 애니 하나입니다. 모두 파이프라인 렌더이며 게임 화면 녹화가 아닙니다. 그림을 누르면 크게 봅니다.</p>
+    </div>
+    </div>
+
+    <div class="gal">
+      <div class="gcard"><div class="gif"><img src="img/gal/mushroom_n.gif" alt="버섯그루터기 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>버섯그루터기 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
+        <p class="gtx">빠짐 0.71%로 합격선(1% 미만)을 통과한 두 종 중 하나입니다. 이동 애니가 없어 게임에서는 '포자 뿜기'를 이동 상태에 연결했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/mushroom_n_still.webp" alt="버섯그루터기 일반형 원화와 대기·공격 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/mushroom_s.gif" alt="버섯그루터기 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>버섯그루터기 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">뿌리·가지가 얽힌 고목형입니다. 원화와 색이 다른 곳이 6.44%에서 7.22%로 재보정 뒤 오히려 늘었습니다. 이동 상태에 '포자 터뜨리기'를 연결했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/mushroom_s_still.webp" alt="버섯그루터기 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/eggbug_n.gif" alt="계란벌레 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>계란벌레 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">애니 틈이 최대 217px로 작은 편입니다. 첫 보정에서 원화와 색이 다른 곳이 39.3%였는데, 재보정 세 번으로 9.7%까지 줄었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/eggbug_n_still.webp" alt="계란벌레 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/eggbug_s.gif" alt="계란벌레 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>계란벌레 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">다리 8개가 바구니 둘레에 붙은 원화라 가장 어려웠습니다. 빠짐 3.10%, 메우지 못한 빈 덩어리 3곳, 덮치기 틈 3,820px로 가장 컸지만 게임에 들어가 있습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/eggbug_s_still.webp" alt="계란벌레 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/broom_plain.gif" alt="대파 빗자루 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>대파 빗자루 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">파츠 6개로 가장 단순합니다. 쓰러짐 애니가 반대로 돌아 곧게 서 보여, 눈으로 확인한 뒤 회전을 -40도로 고쳤습니다. 게임 파일이 파이프라인 출력과 완전히 같습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/broom_plain_still.webp" alt="대파 빗자루 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/broom_witch.gif" alt="대파 빗자루 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>대파 빗자루 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">마녀 모자를 쓴 빗자루입니다. 솔 묶음 파츠의 흰 안개 막이 자동 검사를 통과한 뒤에도 남아 있어, 눈으로 보고 코드로 지웠습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/broom_witch_still.webp" alt="대파 빗자루 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/radish_n.gif" alt="광대무 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>광대무 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 3</span></div>
+        <p class="gtx">유일하게 사람 리거식 리깅으로 넘긴 종입니다. 팔다리에 뼈를 여러 개 두는 방식으로 뼈가 35개라, 단순 리그만 내보내던 도구로는 처음에 파일을 만들지 못했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/radish_n_still.webp" alt="광대무 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/radish_s.gif" alt="광대무 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>광대무 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
+        <p class="gtx">빠짐 0.64%로 합격선을 통과한 또 하나의 종입니다. 아트 팀 동료의 요청으로 같은 방식의 리깅과 승인된 애니 6종을 만들었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/radish_s_still.webp" alt="광대무 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/golem_small.gif" alt="바다숲구조물 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>바다숲구조물 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">돌 몸통에 해초가 덮인 구조물입니다. 공격 애니의 팔 들기가 약해 잘 보이지 않는 점이 남았습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/golem_small_still.webp" alt="바다숲구조물 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/golem_big.gif" alt="바다숲구조물 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>바다숲구조물 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">틈 수치가 최대 2,441px로 크게 나오지만, 눈으로 보면 해초 가장자리를 따라 생긴 가는 선입니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/golem_big_still.webp" alt="바다숲구조물 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="img/gal/peacock.gif" alt="공작새우 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>공작새우 · 일반·강화 같은 원화</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 8</span></div>
+        <p class="gtx">처음 애니가 5개뿐이어서 이동·공격·스킬을 더해 8개가 되었습니다. 이 일을 계기로 애니 6종을 기본으로 정했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/peacock_still.webp" alt="공작새우 정지 컷" loading="lazy"></div></details></div></div>
+    </div>
+
+    <p><b>사람이 손본 정도</b> 저장소에서 확인한 5종의 스파인을 파이프라인 출력과 비교했습니다. 파츠 그림은 픽셀까지 같고, 뼈 움직임 차이는 최대 0.1도였습니다. 차이는 편집기에서 다시 저장할 때 끝의 같은 값 키가 빠진 것뿐입니다. 저장소 밖에서 손본 것은 이 비교로 알 수 없습니다.</p>
+    <details class="more"><summary>12종 종합 그림과 표</summary><div class="in">
+      <figure><img src="img/s_overview.webp" alt="식재료 엔티티 12종의 원화를 계열별로 모은 종합 그림" width="1600" height="810" loading="lazy"></figure>
+      <div class="tbl"><table>
+        <tr><th>엔티티</th><th>방식</th><th>애니</th><th>사람이 손본 정도</th><th>근거</th></tr>
+        <tr><td>버섯그루터기 일반·강화</td><td>큐웬 8레이어 + GPT 보정</td><td>6 / 6</td><td>그림·동작 수정 없음, 편집기 재저장만</td><td>저장소</td></tr>
+        <tr><td>계란벌레 일반·강화</td><td>같음</td><td>6 / 6</td><td>같음. 강화형 피격 끝 0.2초가 재저장으로 빠짐</td><td>저장소</td></tr>
+        <tr><td>대파 빗자루 일반형</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6</td><td>파이프라인 출력과 파일이 완전히 같음</td><td>저장소</td></tr>
+        <tr><td>대파 빗자루 강화형</td><td>같음</td><td>6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>광대무 일반·강화</td><td>큐웬 + GPT 보정 + 사람 리거식 리깅</td><td>3 / 6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>바다숲구조물 일반·강화</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6 / 6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>공작새우</td><td>큐웬 + GPT 보정</td><td>8</td><td>-</td><td>결과 폴더</td></tr>
+      </table></div>
+    </div></details>
+
+    <h3 class="sub">품질을 가른 요인: 모델이 풀 것과 공정이 풀 것</h3>
+    <p>종별로 나온 문제를 모델이 좋아지면 같이 좋아질 것과 그렇지 않을 것으로 나눴습니다. 둘을 섞어 두면 "모델을 바꾸면 된다"와 "공정을 고쳐야 한다"를 구분하지 못합니다. 이 분류는 결과를 본 뒤 나눈 것입니다.</p>
+    <div class="factors">
+      <div class="factor">
+        <h4>공정·도구가 풀 것</h4>
+        <ul>
+          <li>첫 판 4종에 이동 애니가 없어 애니 6종을 기본 규칙으로 넣었습니다. 그 뒤 5종은 6종을 다 갖췄습니다.</li>
+          <li>결과 11개 중 7개에서 앞뒤가 반대인 쌍 9개를 찾아, 겹친 곳에서 원화 색과 맞는 쪽을 앞으로 두는 코드로 고쳤습니다.</li>
+          <li>내보내기 도구가 단순 리그만 지원해 광대무 일반형은 처음에 파일을 못 만들었습니다.</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>모델이 좋아지면 풀릴 것</h4>
+        <ul>
+          <li>재보정 뒤 빠짐 합격선을 통과한 것은 원화 11장 중 2장뿐이고, 5장은 오히려 늘었습니다.</li>
+          <li>큐웬 레이어에는 가려진 부분이 거의 없었습니다(0~6px). 광대무 강화형은 원화 픽셀의 13.27%가 어느 레이어에도 없었습니다.</li>
+          <li>다리가 많거나 사람과 먼 형태일수록 빈 덩어리가 남고 틈이 컸습니다.</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>사람이 기준을 정할 것</h4>
+        <ul>
+          <li>수치 합격선은 빠짐 1% 하나였고 11장 중 9장이 통과하지 못했는데도 모두 게임에 들어갔습니다. 실제 합격 판단은 사람 눈이 했습니다.</li>
+          <li>광대무는 "더 우스꽝스럽게" 해 달라는 요청으로 애니를 다시 만들었습니다.</li>
+          <li>앞뒤 순서를 고치면 한쪽이 나아지고 다른 쪽이 가려지는 경우, 선택은 사람이 합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="more"><summary>요인별 근거 표 전체</summary><div class="in">
+      <div class="tbl"><table>
+        <tr><th>분류</th><th>요인</th><th>무엇이 있었나</th><th>근거가 된 종과 수치</th></tr>
+        <tr><td>공정</td><td>게임 쪽 요구(상태 6종)</td><td>이동 상태에 포자 뿜기·포자 터뜨리기·종종 도망·덮치기를 대신 연결. 버섯 강화형은 스킬 상태가 빔</td><td>버섯·계란벌레 4종, 공작새우 5개에서 8개</td></tr>
+        <tr><td>공정</td><td>파일 형식·전달</td><td>뼈 하나에 파츠 하나인 단순 리그만 지원. 편집기 재저장 때 끝의 같은 값 키가 빠짐</td><td>광대무 일반형, 계란벌레 강화형 피격 1.8초에서 1.6초</td></tr>
+        <tr><td>공정</td><td>게임 연결·판 관리</td><td>앞뒤 순서를 고치기 전 판이 들어감</td><td>대파 빗자루</td></tr>
+        <tr><td>공정</td><td>검사 지표의 한계</td><td>같은 색 겹침도 중복으로 셈. 틈 수치는 덩어리 틈과 가는 선을 구분 못 함</td><td>버섯 일반형 11쌍에서 14쌍(진짜 중복 0), 바다숲구조물 강화형 2,441px</td></tr>
+        <tr><td>공정</td><td>원화 조건</td><td>앞뒤가 서로 얽힌 파츠는 어떤 순서로 쌓아도 원화와 맞출 수 없음</td><td>빗자루 강화형 약초·밧줄과 솔, 계란벌레 머리와 알</td></tr>
+        <tr><td>공정</td><td>운영</td><td>클라우드 GPU 잔액이 바닥나 분할이 하루 늦어짐</td><td>광대무·공작새우, 11-29</td></tr>
+        <tr><td>모델</td><td>가려진 곳 그리기</td><td>앞뒤 순서를 고쳐도 오차는 2~4%만 줄었고, 파츠별 최선만 골라도 평균 밝기 차이 15~28 아래로 안 내려감</td><td>7종(공작새우 19.62에서 19.13), 광대무 깃 약 30px 밀림</td></tr>
+        <tr><td>모델</td><td>분할 모델 교체</td><td>SAM 시기 조각 29~103개, 큐웬 시기 파츠 9~11개. 같은 때 '8장' 규칙도 넣어 모델 덕분이라고만 말할 수 없음</td><td>계란벌레 강화형 103개에서 9개</td></tr>
+        <tr><td>모델</td><td>채우기 모델 교체(GPT에서 Grok)</td><td>애니 6개 틈이 모두 약 4배 커짐. 뼈도 새로 심어서 약한 근거</td><td>광대무 강화형 공격 274px에서 3,358px</td></tr>
+        <tr><td>모델</td><td>키프레임 자연스러움</td><td>쓰러짐 방향이 거꾸로 되거나 공격 동작이 약함</td><td>빗자루 일반형, 바다숲구조물 일반형</td></tr>
+      </table></div>
+      <p class="note">표본은 원화 11장이고 종마다 한 번씩 돌린 결과입니다. 사람이 손본 정도는 저장소에서 확인한 5종의 파일만 비교했습니다.</p>
+    </div></details>
+    <p>공고의 "작업 순서와 AI 및 사람의 역할을 정의"하는 일을, 어떤 문제를 모델 교체에 맡기고 어떤 문제를 공정으로 막을지 가르는 일로 이해했습니다. 모델 쪽 요인은 더 나은 모델이 나오면 같은 파이프라인에 끼워 바로 시험할 수 있게 단계를 나눠 두었습니다. 공정 쪽 요인은 규칙과 도구로 풀었고, 기준은 승인 단계와 아트 검수에 남겼습니다.</p>
   </div>
 </section>
 
@@ -115,10 +249,6 @@
         <div class="tag result"><span>결과 먼저</span><h3>12종, 애니 65개</h3></div>
         <div class="body">
           <h3>원화 11장이 애니 65개가 되어 게임에 들어갔습니다</h3>
-          <figure>
-            <img src="img/s_hero.gif" alt="버섯 그루터기 원화가 큐웬 레이어로 나뉘고 보정·뼈·애니까지 이어지는 과정 애니메이션" width="800" height="300" loading="lazy">
-            <figcaption>주 예시인 버섯 그루터기. 원화 한 장, 큐웬 레이어 분할, 보정·뼈·애니 순서입니다. 파이프라인 렌더이며 게임 화면 녹화가 아닙니다.</figcaption>
-          </figure>
           <div class="mini">
             <div><b>12종 · 65개</b><span>식재료 엔티티(원화 11장), 애니 수, 모두 게임 반영</span></div>
             <div><b>1.50% → 0.71%</b><span>버섯 그루터기 빠짐 비율, 합격선 1% 미만 통과</span></div>
@@ -143,12 +273,12 @@
             <li>
               <h4>원화 한 장을 읽습니다</h4>
               <p>입력은 일러스트 한 장뿐입니다. Claude가 그림을 읽고 레이어 분할에 참고할 영어 설명과 어울리는 애니 후보를 적어 둡니다. 버섯 그루터기는 비인간형이고 레이어가 복잡해 성능을 시험하기 좋았습니다.</p>
-              <figure style="max-width:360px"><img src="img/s_src.webp" alt="버섯 그루터기 원화" width="900" height="819" loading="lazy"><figcaption>입력 원화</figcaption></figure>
+              <figure class="fs"><img src="img/s_src.webp" alt="버섯 그루터기 원화" width="900" height="819" loading="lazy"><figcaption>입력 원화</figcaption></figure>
             </li>
             <li>
               <h4>큐웬으로 8개 레이어로 나눕니다</h4>
               <p>Qwen-Image-Layered(이하 큐웬)는 그림 한 장을 여러 투명 레이어로 나누는 모델입니다. 클라우드 GPU에서 4비트로 돌려 8개 레이어를 받습니다. 분할은 장당 약 5.8분, 평균 약 $0.086입니다.</p>
-              <figure style="max-width:560px"><img src="img/s_layers.webp" alt="원화와 큐웬 레이어 8장을 격자로 놓은 그림" width="1000" height="997" loading="lazy"><figcaption>원화와 큐웬 8개 레이어. 레이어 2는 몸통·가지 팔·이끼, 1·7은 버섯, 3은 얼굴 구멍과 눈입니다. 0·4·6은 실루엣 바탕, 흐린 막, 외곽선뿐이라 쓰지 않습니다.</figcaption></figure>
+              <figure class="fm"><img src="img/s_layers.webp" alt="원화와 큐웬 레이어 8장을 격자로 놓은 그림" width="1000" height="997" loading="lazy"><figcaption>원화와 큐웬 8개 레이어. 레이어 2는 몸통·가지 팔·이끼, 1·7은 버섯, 3은 얼굴 구멍과 눈입니다. 0·4·6은 실루엣 바탕, 흐린 막, 외곽선뿐이라 쓰지 않습니다.</figcaption></figure>
             </li>
             <li>
               <h4>Claude가 쓸 레이어를 고릅니다</h4>
@@ -173,7 +303,7 @@
             <li>
               <h4>수치와 눈으로 검사합니다</h4>
               <p>먼저 세 값을 잽니다. 두 파츠가 같은 자리에 같은 그림을 가졌는지(중복), 원화에 있는데 조립 결과에 없는 곳이 있는지(빠짐), 원화 윤곽 밖으로 넘쳤는지(바깥)입니다. 그다음 Claude가 조립 그림을 보고 문제 있는 파츠만 GPT에게 다시 보냅니다. 재보정은 최대 세 번입니다.</p>
-              <figure style="max-width:620px"><img src="img/s_assembled.webp" alt="보정된 파츠 11개와 원화, 조립 결과를 한 장에 모은 그림" width="1400" height="1142" loading="lazy"><figcaption>위는 보정된 파츠 11개, 아래 왼쪽은 원화, 아래 오른쪽은 조립 결과입니다. 눈빛 번짐과 이끼 외곽선이 원화보다 진해진 흔적이 남아 있습니다.</figcaption></figure>
+              <figure class="fm"><img src="img/s_assembled.webp" alt="보정된 파츠 11개와 원화, 조립 결과를 한 장에 모은 그림" width="1400" height="1142" loading="lazy"><figcaption>위는 보정된 파츠 11개, 아래 왼쪽은 원화, 아래 오른쪽은 조립 결과입니다. 눈빛 번짐과 이끼 외곽선이 원화보다 진해진 흔적이 남아 있습니다.</figcaption></figure>
             </li>
             <li class="human">
               <h4>뼈와 애니를 만듭니다. 애니 계획은 승인받습니다</h4>
@@ -287,7 +417,7 @@
           <h3>요청받은 날 선 뼈를 만들어 기본으로 켰습니다</h3>
           <p>첫 결과를 아트 팀에 보인 11월 16일부터 피드백을 받았습니다. 분절 과다, 메시 과다, 뼈가 점으로만 심어짐, 결과 파일 전달 형식 등입니다.</p>
           <p>아트 팀 동료가 동작·메시 작업에는 길쭉한 선 뼈가 필요하다고 요청했습니다. 결과물의 뼈는 모두 점이었습니다. 같은 날 길이·회전이 있는 선 뼈를 구현해 기본으로 켰고, 몸 중심인 root·hip만 점으로 남겼습니다. 그날 동료가 뼈·메시를 손으로 다시 잡고 자동 애니의 키프레임을 옮겨 넣어 보았고, 표현에 큰 문제가 없다는 확인을 받았습니다.</p>
-          <figure style="max-width:560px"><img src="img/s_linebones.webp" alt="모든 뼈가 점인 이전 리깅과 선 뼈 리깅을 나란히 비교한 그림" width="1090" height="1200" loading="lazy"><figcaption>선 뼈 전후. 왼쪽은 모든 뼈가 점, 오른쪽은 선 뼈입니다. 노랑은 점으로 남긴 root·hip입니다.</figcaption></figure>
+          <figure class="fm"><img src="img/s_linebones.webp" alt="모든 뼈가 점인 이전 리깅과 선 뼈 리깅을 나란히 비교한 그림" width="1090" height="1200" loading="lazy"><figcaption>선 뼈 전후. 왼쪽은 모든 뼈가 점, 오른쪽은 선 뼈입니다. 노랑은 점으로 남긴 root·hip입니다.</figcaption></figure>
           <p>11월 24일부터는 원화가 나오면 아트 팀이 제 작업 채널에 직접 요청을 남기고, 제가 만든 에이전트 루비가 파이프라인을 돌립니다.</p>
           <blockquote>"루비야 첨부된 그림 하나당 추천하는 스파인 동작 세 개씩 뽑아서 디코에 올려줘"<cite>아트 팀 동료, 11-24</cite></blockquote>
           <p>크리처형 원화는 파츠 사이 갈라짐이 남는다는 한계를 미리 알렸습니다. 일단 진행해 빌드에서 확인하고, 심하면 고치기로 아트 팀과 합의했습니다.</p>
@@ -339,138 +469,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===================== 갤러리 ===================== -->
-<section class="proj" id="gallery">
-  <div class="wrap">
-    <div class="no" style="font-size:14px;font-weight:700;color:var(--orange)">프로젝트 01 · 적용 사례</div>
-    <h2 style="font-size:clamp(24px,3vw,32px);margin:6px 0 10px;font-weight:800">식재료 엔티티 12종, 애니 65개</h2>
-    <p>게임 데이터의 식재료 엔티티는 6계열의 일반형·강화형 12종입니다. 공작새우는 일반·강화가 같은 원화라 원화는 11장입니다. 모두 스파인 4.2 파일로 아트 팀에 전달했고 모두 게임에 반영됐습니다. 종마다 근거 수준을 적었습니다.</p>
-    <ul class="clean note">
-      <li><span class="badge repo">저장소에서 확인</span> 게임 저장소의 커밋을 찾았고, 그 파일을 파이프라인 출력과 직접 비교했습니다.</li>
-      <li><span class="badge run">결과 폴더 확인</span> 파이프라인 결과 폴더와 아트 팀 전달 기록으로 확인했습니다. 저장소 파일과 직접 비교하지는 않았습니다.</li>
-    </ul>
-    <p class="note">GIF는 공격 계열 애니 하나입니다. 모두 파이프라인 렌더이며 게임 화면 녹화가 아닙니다. 그림을 누르면 크게 봅니다.</p>
-
-    <div class="gal">
-      <div class="gcard"><div class="gif"><img src="img/gal/mushroom_n.gif" alt="버섯그루터기 일반형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>버섯그루터기 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
-        빠짐 0.71%로 합격선(1% 미만)을 통과한 두 종 중 하나입니다. 이동 애니가 없어 게임에서는 '포자 뿜기'를 이동 상태에 연결했습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/mushroom_n_still.webp" alt="버섯그루터기 일반형 원화와 대기·공격 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/mushroom_s.gif" alt="버섯그루터기 강화형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>버섯그루터기 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
-        뿌리·가지가 얽힌 고목형입니다. 원화와 색이 다른 곳이 6.44%에서 7.22%로 재보정 뒤 오히려 늘었습니다. 이동 상태에 '포자 터뜨리기'를 연결했습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/mushroom_s_still.webp" alt="버섯그루터기 강화형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/eggbug_n.gif" alt="계란벌레 일반형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>계란벌레 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
-        애니 틈이 최대 217px로 작은 편입니다. 첫 보정에서 원화와 색이 다른 곳이 39.3%였는데, 재보정 세 번으로 9.7%까지 줄었습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/eggbug_n_still.webp" alt="계란벌레 일반형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/eggbug_s.gif" alt="계란벌레 강화형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>계란벌레 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
-        다리 8개가 바구니 둘레에 붙은 원화라 가장 어려웠습니다. 빠짐 3.10%, 메우지 못한 빈 덩어리 3곳, 덮치기 틈 3,820px로 가장 컸지만 게임에 들어가 있습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/eggbug_s_still.webp" alt="계란벌레 강화형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/broom_plain.gif" alt="대파 빗자루 일반형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>대파 빗자루 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
-        파츠 6개로 가장 단순합니다. 쓰러짐 애니가 반대로 돌아 곧게 서 보여, 눈으로 확인한 뒤 회전을 -40도로 고쳤습니다. 게임 파일이 파이프라인 출력과 완전히 같습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/broom_plain_still.webp" alt="대파 빗자루 일반형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/broom_witch.gif" alt="대파 빗자루 강화형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>대파 빗자루 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
-        마녀 모자를 쓴 빗자루입니다. 솔 묶음 파츠의 흰 안개 막이 자동 검사를 통과한 뒤에도 남아 있어, 눈으로 보고 코드로 지웠습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/broom_witch_still.webp" alt="대파 빗자루 강화형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/radish_n.gif" alt="광대무 일반형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>광대무 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 3</span></div>
-        유일하게 사람 리거식 리깅으로 넘긴 종입니다. 팔다리에 뼈를 여러 개 두는 방식으로 뼈가 35개라, 단순 리그만 내보내던 도구로는 처음에 파일을 만들지 못했습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/radish_n_still.webp" alt="광대무 일반형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/radish_s.gif" alt="광대무 강화형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>광대무 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
-        빠짐 0.64%로 합격선을 통과한 또 하나의 종입니다. 아트 팀 동료의 요청으로 같은 방식의 리깅과 승인된 애니 6종을 만들었습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/radish_s_still.webp" alt="광대무 강화형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/golem_small.gif" alt="바다숲구조물 일반형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>바다숲구조물 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
-        돌 몸통에 해초가 덮인 구조물입니다. 공격 애니의 팔 들기가 약해 잘 보이지 않는 점이 남았습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/golem_small_still.webp" alt="바다숲구조물 일반형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/golem_big.gif" alt="바다숲구조물 강화형 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>바다숲구조물 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
-        틈 수치가 최대 2,441px로 크게 나오지만, 눈으로 보면 해초 가장자리를 따라 생긴 가는 선입니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/golem_big_still.webp" alt="바다숲구조물 강화형 정지 컷" loading="lazy"></div></details></div></div>
-
-      <div class="gcard"><div class="gif"><img src="img/gal/peacock.gif" alt="공작새우 애니메이션" loading="lazy"></div><div class="meta">
-        <h4>공작새우 · 일반·강화 같은 원화</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 8</span></div>
-        처음 애니가 5개뿐이어서 이동·공격·스킬을 더해 8개가 되었습니다. 이 일을 계기로 애니 6종을 기본으로 정했습니다.
-        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="img/gal/peacock_still.webp" alt="공작새우 정지 컷" loading="lazy"></div></details></div></div>
-    </div>
-
-    <p><b>사람이 손본 정도</b> 저장소에서 확인한 5종의 스파인을 파이프라인 출력과 비교했습니다. 파츠 그림은 픽셀까지 같고, 뼈 움직임 차이는 최대 0.1도였습니다. 차이는 편집기에서 다시 저장할 때 끝의 같은 값 키가 빠진 것뿐입니다. 저장소 밖에서 손본 것은 이 비교로 알 수 없습니다.</p>
-    <details class="more"><summary>12종 종합 그림과 표</summary><div class="in">
-      <figure><img src="img/s_overview.webp" alt="식재료 엔티티 12종의 원화를 계열별로 모은 종합 그림" width="1600" height="810" loading="lazy"></figure>
-      <div class="tbl"><table>
-        <tr><th>엔티티</th><th>방식</th><th>애니</th><th>사람이 손본 정도</th><th>근거</th></tr>
-        <tr><td>버섯그루터기 일반·강화</td><td>큐웬 8레이어 + GPT 보정</td><td>6 / 6</td><td>그림·동작 수정 없음, 편집기 재저장만</td><td>저장소</td></tr>
-        <tr><td>계란벌레 일반·강화</td><td>같음</td><td>6 / 6</td><td>같음. 강화형 피격 끝 0.2초가 재저장으로 빠짐</td><td>저장소</td></tr>
-        <tr><td>대파 빗자루 일반형</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6</td><td>파이프라인 출력과 파일이 완전히 같음</td><td>저장소</td></tr>
-        <tr><td>대파 빗자루 강화형</td><td>같음</td><td>6</td><td>-</td><td>결과 폴더</td></tr>
-        <tr><td>광대무 일반·강화</td><td>큐웬 + GPT 보정 + 사람 리거식 리깅</td><td>3 / 6</td><td>-</td><td>결과 폴더</td></tr>
-        <tr><td>바다숲구조물 일반·강화</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6 / 6</td><td>-</td><td>결과 폴더</td></tr>
-        <tr><td>공작새우</td><td>큐웬 + GPT 보정</td><td>8</td><td>-</td><td>결과 폴더</td></tr>
-      </table></div>
-    </div></details>
-
-    <h3 style="font-size:22px;margin:40px 0 6px">품질을 가른 요인: 모델이 풀 것과 공정이 풀 것</h3>
-    <p>종별로 나온 문제를 모델이 좋아지면 같이 좋아질 것과 그렇지 않을 것으로 나눴습니다. 둘을 섞어 두면 "모델을 바꾸면 된다"와 "공정을 고쳐야 한다"를 구분하지 못합니다. 이 분류는 결과를 본 뒤 나눈 것입니다.</p>
-    <div class="factors">
-      <div class="factor">
-        <h4>공정·도구가 풀 것</h4>
-        <ul>
-          <li>첫 판 4종에 이동 애니가 없어 애니 6종을 기본 규칙으로 넣었습니다. 그 뒤 5종은 6종을 다 갖췄습니다.</li>
-          <li>결과 11개 중 7개에서 앞뒤가 반대인 쌍 9개를 찾아, 겹친 곳에서 원화 색과 맞는 쪽을 앞으로 두는 코드로 고쳤습니다.</li>
-          <li>내보내기 도구가 단순 리그만 지원해 광대무 일반형은 처음에 파일을 못 만들었습니다.</li>
-        </ul>
-      </div>
-      <div class="factor">
-        <h4>모델이 좋아지면 풀릴 것</h4>
-        <ul>
-          <li>재보정 뒤 빠짐 합격선을 통과한 것은 원화 11장 중 2장뿐이고, 5장은 오히려 늘었습니다.</li>
-          <li>큐웬 레이어에는 가려진 부분이 거의 없었습니다(0~6px). 광대무 강화형은 원화 픽셀의 13.27%가 어느 레이어에도 없었습니다.</li>
-          <li>다리가 많거나 사람과 먼 형태일수록 빈 덩어리가 남고 틈이 컸습니다.</li>
-        </ul>
-      </div>
-      <div class="factor">
-        <h4>사람이 기준을 정할 것</h4>
-        <ul>
-          <li>수치 합격선은 빠짐 1% 하나였고 11장 중 9장이 통과하지 못했는데도 모두 게임에 들어갔습니다. 실제 합격 판단은 사람 눈이 했습니다.</li>
-          <li>광대무는 "더 우스꽝스럽게" 해 달라는 요청으로 애니를 다시 만들었습니다.</li>
-          <li>앞뒤 순서를 고치면 한쪽이 나아지고 다른 쪽이 가려지는 경우, 선택은 사람이 합니다.</li>
-        </ul>
-      </div>
-    </div>
-    <details class="more"><summary>요인별 근거 표 전체</summary><div class="in">
-      <div class="tbl"><table>
-        <tr><th>분류</th><th>요인</th><th>무엇이 있었나</th><th>근거가 된 종과 수치</th></tr>
-        <tr><td>공정</td><td>게임 쪽 요구(상태 6종)</td><td>이동 상태에 포자 뿜기·포자 터뜨리기·종종 도망·덮치기를 대신 연결. 버섯 강화형은 스킬 상태가 빔</td><td>버섯·계란벌레 4종, 공작새우 5개에서 8개</td></tr>
-        <tr><td>공정</td><td>파일 형식·전달</td><td>뼈 하나에 파츠 하나인 단순 리그만 지원. 편집기 재저장 때 끝의 같은 값 키가 빠짐</td><td>광대무 일반형, 계란벌레 강화형 피격 1.8초에서 1.6초</td></tr>
-        <tr><td>공정</td><td>게임 연결·판 관리</td><td>앞뒤 순서를 고치기 전 판이 들어감</td><td>대파 빗자루</td></tr>
-        <tr><td>공정</td><td>검사 지표의 한계</td><td>같은 색 겹침도 중복으로 셈. 틈 수치는 덩어리 틈과 가는 선을 구분 못 함</td><td>버섯 일반형 11쌍에서 14쌍(진짜 중복 0), 바다숲구조물 강화형 2,441px</td></tr>
-        <tr><td>공정</td><td>원화 조건</td><td>앞뒤가 서로 얽힌 파츠는 어떤 순서로 쌓아도 원화와 맞출 수 없음</td><td>빗자루 강화형 약초·밧줄과 솔, 계란벌레 머리와 알</td></tr>
-        <tr><td>공정</td><td>운영</td><td>클라우드 GPU 잔액이 바닥나 분할이 하루 늦어짐</td><td>광대무·공작새우, 11-29</td></tr>
-        <tr><td>모델</td><td>가려진 곳 그리기</td><td>앞뒤 순서를 고쳐도 오차는 2~4%만 줄었고, 파츠별 최선만 골라도 평균 밝기 차이 15~28 아래로 안 내려감</td><td>7종(공작새우 19.62에서 19.13), 광대무 깃 약 30px 밀림</td></tr>
-        <tr><td>모델</td><td>분할 모델 교체</td><td>SAM 시기 조각 29~103개, 큐웬 시기 파츠 9~11개. 같은 때 '8장' 규칙도 넣어 모델 덕분이라고만 말할 수 없음</td><td>계란벌레 강화형 103개에서 9개</td></tr>
-        <tr><td>모델</td><td>채우기 모델 교체(GPT에서 Grok)</td><td>애니 6개 틈이 모두 약 4배 커짐. 뼈도 새로 심어서 약한 근거</td><td>광대무 강화형 공격 274px에서 3,358px</td></tr>
-        <tr><td>모델</td><td>키프레임 자연스러움</td><td>쓰러짐 방향이 거꾸로 되거나 공격 동작이 약함</td><td>빗자루 일반형, 바다숲구조물 일반형</td></tr>
-      </table></div>
-      <p class="note">표본은 원화 11장이고 종마다 한 번씩 돌린 결과입니다. 사람이 손본 정도는 저장소에서 확인한 5종의 파일만 비교했습니다.</p>
-    </div></details>
-    <p>공고의 "작업 순서와 AI 및 사람의 역할을 정의"하는 일을, 어떤 문제를 모델 교체에 맡기고 어떤 문제를 공정으로 막을지 가르는 일로 이해했습니다. 모델 쪽 요인은 더 나은 모델이 나오면 같은 파이프라인에 끼워 바로 시험할 수 있게 단계를 나눠 두었습니다. 공정 쪽 요인은 규칙과 도구로 풀었고, 기준은 승인 단계와 아트 검수에 남겼습니다.</p>
   </div>
 </section>
 
@@ -635,8 +633,8 @@
 <!-- ===================== 던전앤파이터와의 연결 ===================== -->
 <section class="proj" id="dnf">
   <div class="wrap">
-    <div class="no" style="font-size:14px;font-weight:700;color:var(--orange)">지원 직무와의 연결</div>
-    <h2 style="font-size:clamp(24px,3vw,32px);margin:6px 0 10px;font-weight:800">던전앤파이터 도트 작업과의 연결</h2>
+    <div class="no">지원 직무와의 연결</div>
+    <h2>던전앤파이터 도트 작업과의 연결</h2>
     <!-- 던전앤파이터 플레이 경험 자리: 플레이 기간, 주 캐릭터, 인상 깊은 콘텐츠·도트 연출 한 가지를 3~4줄로 여기에 넣는다. -->
     <p>공고의 팀 소개에는 "현업과 협업하여 제작 과정 자체를 설계하며, 작업 순서와 AI 및 사람의 역할을 정의하고 결과물을 검증하는 데 필요한 도구를 직접 개발합니다"라는 문장이 있습니다. 스파인 작업에서 제가 한 일이 그 형태였습니다. 아래는 공개 자료와 제 실험을 바탕으로 공정 관점에서 정리한 것입니다.</p>
     <div class="factors">

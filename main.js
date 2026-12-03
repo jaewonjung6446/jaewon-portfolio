@@ -1,4 +1,4 @@
-// 그림 크게 보기 + 지금 보는 절을 위 막대에 표시
+// v2: 그림 크게 보기, 지금 보는 절 표시, 읽은 만큼 막대, 한 번만 나타나기
 (function(){
   var lb=document.getElementById('lb'), big=lb.querySelector('img');
   document.addEventListener('click',function(e){
@@ -12,10 +12,30 @@
 
   var links=[].slice.call(document.querySelectorAll('.top nav a'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var bar=document.querySelector('.prog span');
+  var ticking=false;
   function mark(){
-    var y=window.scrollY+120, cur=0;
-    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    ticking=false;
+    var y=window.scrollY+140, cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top+window.scrollY<=y) cur=i; });
     links.forEach(function(a,i){ a.classList.toggle('on',i===cur); });
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar) bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
   }
-  window.addEventListener('scroll',mark,{passive:true}); mark();
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(mark);} },{passive:true});
+  mark();
+
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=document.querySelectorAll('.gcard,.factor,.mini,ul.tries li');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight) return; // 첫 화면에 보이는 것은 그대로
+      el.classList.add('rv'); io.observe(el);
+    });
+    // 안전장치: 인쇄·전체 캡처 때는 모두 보이게
+    window.addEventListener('beforeprint',function(){ els.forEach(function(el){el.classList.add('in');}); });
+  }
 })();
