@@ -41,3 +41,6 @@
   window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(mark);} },{passive:true});
   mark();
 })();
+
+// 인쇄·PDF: 접힌 근거를 모두 펴서 찍고, 끝나면 되돌림
+(function(){var opened=[];window.addEventListener('beforeprint',function(){opened=[].slice.call(document.querySelectorAll('details:not([open])'));opened.forEach(function(d){d.open=true;});});window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});})();
