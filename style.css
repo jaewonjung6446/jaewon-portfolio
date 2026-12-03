@@ -186,6 +186,7 @@ footer a{color:var(--navy)}
   .stat .after{font-size:27px}
   .top .brand{display:none}
   ul.tries li{grid-template-columns:1fr;gap:4px}
+  .gcard .gif{aspect-ratio:4/3}
   ul.tries .v{justify-self:start}
   th,td{padding:8px 10px}
 }
