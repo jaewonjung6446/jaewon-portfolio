@@ -1,0 +1,9 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  A("<b>팀원이 부름</b> <small>루비야 ~해줘</small>"):::base
+  B("<b>감지</b> <small>1분마다 읽음</small>"):::ai
+  C("<b>구현</b> <small>메인·하위 에이전트</small>"):::ai
+  D("<b>확인</b> <small>컴파일·테스트·재현</small>"):::ok
+  E("<b>커밋·푸시</b> <small>제 작업 브랜치</small>"):::base
+  F("<b>스레드 보고</b> <small>커밋 해시</small>"):::dark
+  A ==> B ==> C ==> D ==> E ==> F

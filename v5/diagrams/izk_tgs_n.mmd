@@ -1,0 +1,8 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  t1("<b>노트북 프리즈·전원 차단</b>"):::bad
+  t2("<b>특성 누적 버그</b> <small>피해 2배가 2의 n승</small>"):::bad
+  t3("<b>현장: 킬 스위치</b> <small>진행 데이터 초기화</small>"):::bridge
+  t4("<b>이후 시연 계속</b>"):::bridge
+  t5("<b>귀국 후 원인 수정</b><br/><small>로드 검증 · 백업 교체 · 롤백</small>"):::mine
+  t1 ==> t2 ==> t3 ==> t4 ==> t5

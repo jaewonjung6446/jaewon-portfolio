@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  IN("<b>① 들어오는 곳</b><br/><small>음성·폰 앱 · 디스코드 호출<br/>개선사항 시트 · 오류 보고 채널</small>"):::base
+  P("<b>② 준비</b> <small>의도 파악 · 규칙 · 기록 검색</small>"):::ai
+  M("<b>③ 메인 에이전트</b> <small>Claude Code</small>"):::ai
+  C("<b>④ 확인</b> <small>테스트 · 게임 재현</small>"):::ok
+  H("<b>◆ ⑤ 사람 승인</b> <small>되돌리기 어려운 일</small>"):::human
+  R("<b>⑥ 보고</b> <small>커밋 해시</small>"):::dark
+  L[("<b>⑦ 기록</b> <small>작업 흐름 6,964건</small>")]:::code
+  IN ==> P ==> M ==> C ==> H ==> R
+  R -.-> L
+  L -.-> P

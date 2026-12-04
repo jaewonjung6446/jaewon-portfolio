@@ -1,0 +1,25 @@
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22}}}%%
+flowchart LR
+  subgraph MAIN["메인 화면"]
+    direction TB
+    m1("<b>메인 메뉴·세이브 슬롯</b><br/><small>로드·새 게임·이어하기</small>"):::mine
+    m2("<b>로드 시 유효성 검증</b><br/><small>손상 감지 → 스냅샷·백업 복원</small>"):::mine
+  end
+  subgraph STORE["가게 화면"]
+    direction TB
+    s1("<b>상점·인벤토리</b><br/><small>구매·요리·재료</small>"):::mine
+    s2("<b>스토리·인카운터</b><br/><small>조건 기반 분기·상태 저장</small>"):::mine
+    s3("<b>보상·특성 획득</b><br/><small>전투 결과 → 플레이어 데이터</small>"):::mine
+  end
+  subgraph BATTLE["전투"]
+    direction TB
+    b1("<b>전투 코어·커맨드 실행</b><br/><small>D_Run · 카드 시스템 토대</small>"):::peer
+    b2("<b>카드 특성(Trait) 로직</b><br/><small>xLua → C#로 되돌린 계층</small>"):::mine
+    b3("<b>요리 사용 전투 서비스</b><br/><small>요청 객체로 연결 · 전투 커맨드 수정 0줄</small>"):::bridge
+    b4("<b>전투 진입·결과 저장·복귀</b><br/><small>PendingCombatKey · 씬 경계</small>"):::bridge
+  end
+  m1 ~~~ m2
+  s1 ~~~ s2 ~~~ s3
+  b1 ~~~ b2 ~~~ b3 ~~~ b4
+  MAIN ==>|시작| STORE
+  STORE ==>|진입 · 결과 저장| BATTLE

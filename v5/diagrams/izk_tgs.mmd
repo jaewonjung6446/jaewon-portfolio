@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph A["사고"]
+    direction TB
+    t1("<b>노트북 프리즈·전원 차단</b><br/><small>비정상 종료 뒤<br/>잘못된 카드-특성 상태가 남음</small>"):::bad
+    t2("<b>특성 누적 버그</b><br/><small>피해 2배 특성이<br/>2의 n승으로 적용</small>"):::bad
+    t1 ==> t2
+  end
+  subgraph B["현장 임시 대응"]
+    direction TB
+    t3("<b>킬 스위치</b><br/><small>야간 작업으로<br/>해당 진행 데이터 초기화</small>"):::bridge
+    t4("<b>이후 시연 계속</b>"):::bridge
+    t3 ==> t4
+  end
+  subgraph C["귀국 후 원인 수정"]
+    direction TB
+    t5("<b>특성 예외 경로 수정</b>"):::mine
+    t6("<b>저장 계층 보강</b><br/><small>로드 시 유효성 검증<br/>.tmp/.bak 교체 · 스냅샷 롤백</small>"):::mine
+    t5 ==> t6
+  end
+  A ==> B ==> C

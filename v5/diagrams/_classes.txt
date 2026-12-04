@@ -1,0 +1,11 @@
+  classDef base fill:#faf8f3,stroke:#2b2d33,stroke-width:1.5px,color:#17181b
+  classDef ai fill:#e9eff9,stroke:#2a5bb0,stroke-width:1.8px,color:#17181b
+  classDef gen fill:#e4f1e8,stroke:#23704a,stroke-width:1.8px,color:#17181b
+  classDef code fill:#efede8,stroke:#8a8b8f,stroke-width:1.5px,color:#17181b
+  classDef human fill:#fdebe0,stroke:#d9561c,stroke-width:2.6px,color:#8f330b
+  classDef dark fill:#17181b,stroke:#17181b,stroke-width:1.5px,color:#ffffff
+  classDef mine fill:#e9eff9,stroke:#2a5bb0,stroke-width:1.8px,color:#17181b
+  classDef peer fill:#ecebe7,stroke:#a3a29d,stroke-width:1.5px,color:#55585f
+  classDef bridge fill:#fbf1dc,stroke:#b07a12,stroke-width:1.8px,stroke-dasharray:6 4,color:#17181b
+  classDef bad fill:#f6e5e1,stroke:#ad3328,stroke-width:1.8px,color:#17181b
+  classDef ok fill:#e4f1e8,stroke:#23704a,stroke-width:1.8px,color:#17181b

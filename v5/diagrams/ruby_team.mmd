@@ -1,0 +1,8 @@
+flowchart LR
+  A("<b>팀원이 부름</b><br/><small>#quot;루비야 ~해줘#quot;<br/>그림·표 첨부</small>"):::base
+  B("<b>감지</b><br/><small>1분마다<br/>스레드 읽음</small>"):::ai
+  C("<b>구현</b><br/><small>메인 에이전트<br/>큰 일은 하위 에이전트</small>"):::ai
+  D("<b>확인</b><br/><small>컴파일·테스트·게임 재현<br/>실패하면 구현으로</small>"):::ok
+  E("<b>커밋·푸시</b><br/><small>제 작업 브랜치에<br/>요청자·날짜 표기</small>"):::base
+  F("<b>스레드 보고</b><br/><small>커밋 해시<br/>+ 바뀐 점</small>"):::dark
+  A ==> B ==> C ==> D ==> E ==> F

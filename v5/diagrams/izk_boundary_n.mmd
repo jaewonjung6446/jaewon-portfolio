@@ -1,0 +1,9 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  m("<b>메인 화면</b><br/><small>세이브 슬롯 · 로드 시 검증</small>"):::mine
+  s("<b>가게 화면</b><br/><small>상점·인벤토리<br/>스토리·인카운터<br/>보상·특성 획득</small>"):::mine
+  b2("<b>전투 연결부</b><br/><small>카드 특성 로직<br/>요리 사용 서비스<br/>진입·결과 저장·복귀</small>"):::bridge
+  b1("<b>전투 코어·커맨드</b><br/><small>동료 담당</small>"):::peer
+  m ==>|시작| s
+  s ==>|진입| b2
+  b2 -.->|실행 요청| b1

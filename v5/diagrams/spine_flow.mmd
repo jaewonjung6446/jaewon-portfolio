@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph R1[" "]
+    direction LR
+    S1("<b>1 원화 한 장</b><br/><small>Claude가 읽고<br/>애니 후보 적기</small>"):::ai
+    S2("<b>2 분해</b><br/><small>큐웬 8레이어<br/>Claude가 쓸 레이어 선택</small>"):::ai
+    S3("<b>3 가려진 곳 채우기</b><br/><small>GPT 이미지<br/>또는 로컬 Z-Image</small>"):::gen
+    S4("<b>4 수치 검사</b><br/><small>중복·빠짐·바깥을 픽셀로 측정<br/>미달 파츠만 3으로(최대 3회)</small>"):::code
+    S1 ==> S2 ==> S3 ==> S4
+  end
+  subgraph R2[" "]
+    direction LR
+    S5("<b>5 뼈</b><br/><small>Claude가 뼈 배치<br/>팔다리 3뼈 · IK</small>"):::ai
+    S6("<b>◆ 6 애니 계획 승인</b><br/><small>이름·길이·키 포즈를<br/>먼저 보여 승인</small>"):::human
+    S7("<b>7 애니 6종</b><br/><small>idle · move · attack<br/>skill · hit · death</small>"):::ai
+    S8("<b>◆ 8 아트 팀 검수</b><br/><small>통과·반려는<br/>사람이 정함</small>"):::human
+    S5 ==> S6 ==> S7 ==> S8
+  end
+  R1 ==> R2
+  style R1 fill:transparent,stroke:transparent
+  style R2 fill:transparent,stroke:transparent

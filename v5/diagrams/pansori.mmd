@@ -1,0 +1,8 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart LR
+  F("<b>폴더 생성</b>"):::base
+  T("<b>템플릿 복사</b><br/><small>생성기로 골격</small>"):::ai
+  P("<b>프리팹 구성</b>"):::base
+  R("<b>등록</b><br/><small>GameManager</small>"):::base
+  V("<b>양쪽 실행 확인</b><br/><small>연습 모드·본 게임</small>"):::dark
+  F ==> T ==> P ==> R ==> V

@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../site.css">
+</head><body><div class="mmd" id="host" style="width:1200px"></div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const FONT='"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+mermaid.initialize({startOnLoad:false, theme:'base', securityLevel:'strict', fontFamily:FONT,
+  themeVariables:{fontFamily:FONT, fontSize:'15px', primaryColor:'#faf8f3', primaryBorderColor:'#2b2d33', primaryTextColor:'#17181b',
+    secondaryColor:'#ece8de', tertiaryColor:'#f3f0e8', lineColor:'#3a3c42', textColor:'#17181b', clusterBkg:'#efebe2', clusterBorder:'#d9d3c6',
+    edgeLabelBackground:'#f3f0e8', titleColor:'#55585f'},
+  themeCSS:`.nodeLabel b{font-weight:700;font-size:15px} .nodeLabel small{font-size:12.5px;color:#55585f;font-weight:500} .dark .nodeLabel small, .node.dark small{color:#c9c7c1}
+    .edgeLabel, .edgeLabel p{font-size:12.5px;color:#55585f;font-weight:600} .cluster-label .nodeLabel, .cluster-label span{font-size:13px;font-weight:700;color:#55585f}
+    .node rect, .node path{rx:12px;ry:12px} .flowchart-link{stroke-linecap:round}`,
+  flowchart:{curve:'basis', htmlLabels:true, nodeSpacing:26, rankSpacing:44, padding:14, diagramPadding:6, useMaxWidth:true}});
+window.renderOne = async (id, src) => { await document.fonts.load('700 15px "Pretendard Variable"', src); await document.fonts.load('500 13px "Pretendard Variable"', src); await document.fonts.ready;
+  const {svg} = await mermaid.render(id, src); return svg; };
+window.ready = true;
+</script></body></html>

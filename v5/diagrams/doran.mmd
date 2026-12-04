@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  A("<b>녹음</b> <small>Space 누르는 동안</small>"):::base
+  B("<b>STT</b> <small>Clova 음성 인식</small>"):::ai
+  C("<b>GPT-4 turbo</b> <small>NPC별 성격 프롬프트</small>"):::ai
+  D("<b>TTS</b> <small>NPC 목소리로 재생</small>"):::ai
+  E("<b>대화 로그</b>"):::code
+  F("<b>요약 일기 · 추천 문구</b>"):::dark
+  A ==> B ==> C ==> D
+  B -.-> E
+  E ==> F

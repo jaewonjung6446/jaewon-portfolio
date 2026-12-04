@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph R1[" "]
+    direction LR
+    IN("<b>① 들어오는 곳</b><br/><small>음성·PC 창·폰 앱<br/>팀 디스코드 호출(1분마다)<br/>개선사항 시트 · 오류 보고 채널</small>"):::base
+    P("<b>② 일하기 전 준비</b><br/><small>의도 파악(소넷)<br/>분야 규칙 · 작업 캐시<br/>기록 검색</small>"):::ai
+    M("<b>③ 메인 에이전트</b><br/><small>Claude Code(오퍼스)<br/>하위: 오퍼스·소넷·하이쿠<br/>도구: 화면·QA·git·MCP</small>"):::ai
+    C("<b>④ 확인</b><br/><small>컴파일·테스트·게임 재현<br/>스크린샷을 증거로<br/>실패하면 ③으로</small>"):::ok
+    IN ==> P ==> M ==> C
+  end
+  subgraph R2[" "]
+    direction LR
+    H("<b>◆ ⑤ 사람 승인</b><br/><small>보내기·남의 담당·돈 드는 일<br/>실험은 계획서 승인 뒤<br/>개선안은 먼저 제안</small>"):::human
+    R("<b>⑥ 보고</b><br/><small>스레드에 커밋 해시<br/>시트 상태 · 폰 알림</small>"):::dark
+    L[("<b>⑦ 남기는 기록</b><br/><small>작업 흐름 6,964건 · 기억 메모<br/>다음 요청의 ②에 다시 씀</small>")]:::code
+    H ==> R -.-> L
+  end
+  R1 ==> R2
+  style R1 fill:transparent,stroke:transparent
+  style R2 fill:transparent,stroke:transparent

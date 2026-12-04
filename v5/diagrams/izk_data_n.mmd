@@ -1,0 +1,10 @@
+%%{init: {"flowchart": {"rankSpacing": 26, "nodeSpacing": 20, "padding": 10}}}%%
+flowchart TB
+  A("<b>기획 데이터</b> <small>읽기 전용</small>"):::peer
+  B("<b>상점 씬</b> <small>두 경로가 만나는 곳</small>"):::mine
+  C("<b>진행 데이터</b> <small>PlayerData JSON</small>"):::mine
+  D("<b>전투 씬</b> <small>컨텍스트 복원</small>"):::base
+  A ==>|조회만| B
+  B ==>|기록| C
+  C ==>|PendingCombatKey| D
+  D ==>|HP·보상| C

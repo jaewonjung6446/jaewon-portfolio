@@ -1,0 +1,9 @@
+flowchart LR
+  A("<b>기획 데이터</b> · 읽기 전용<br/><small>Addressables → DataPackage</small>"):::peer
+  B("<b>상점 씬</b> · 두 경로가 만나는 곳<br/><small>손님 → 인카운터 선택 → 보상</small>"):::mine
+  C("<b>진행 데이터</b> · 읽고 쓰기<br/><small>PlayerData ↔ 세이브 JSON</small>"):::mine
+  D("<b>전투 씬</b> · 별도 씬<br/><small>컨텍스트 복원 → 전투 → 결과</small>"):::base
+  A ==>|조회만| B
+  B ==>|기록| C
+  C ==>|PendingCombatKey| D
+  D ==>|HP · 보상 반영| C

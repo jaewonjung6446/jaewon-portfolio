@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 제작 공정 포트폴리오 · 스파인 자동화와 루비</title>
+<meta name="description" content="원화 한 장으로 스파인 애니까지 만드는 파이프라인과, Claude Code로 만든 게임 제작 보조 에이전트 루비. 문제, 시도, 결과, 배운 점을 근거와 함께 정리했습니다.">
+<meta property="og:title" content="AI 제작 공정 포트폴리오">
+<meta property="og:description" content="스파인 자동화 파이프라인과 게임 제작 보조 에이전트 루비">
+<meta property="og:image" content="../img/art/hero.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i class="dia" aria-hidden="true"></i>AI 제작 공정 포트폴리오</a>
+    <nav>
+      <a href="#top">요약</a>
+      <a href="#gallery">식재료 엔티티</a>
+      <a href="#spine">스파인 자동화</a>
+      <a href="#ruby">루비</a>
+      <a href="#dnf">던전앤파이터와의 연결</a>
+    </nav>
+  </div>
+  <div class="prog" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="top">
+<!-- ===================== 첫 화면 ===================== -->
+<section class="hero">
+  <div class="wrap hgrid">
+    <p class="kicker">정재원 · 인디 게임 「이자카야 이자코자」 개발 · 던전앤파이터 AX팀 AI 엔지니어 지원</p>
+    <h1>반복되는 제작 작업을 AI 공정으로 바꾸고, 숫자로 확인했습니다</h1>
+    <p class="lead">인디 게임 「이자카야 이자코자」 팀에서 게임 개발을 맡고 있습니다. 출시를 앞두고 막힌 두 곳, 스파인 애니 작업과 플레이 테스트·팀 요청 처리를 AI 공정으로 바꿨습니다. 어디까지 AI에 맡기고 어디서 사람이 멈춰 세울지는 제가 정했습니다.</p>
+    <div class="stage">
+      <figure class="reel">
+        <img src="../img/s_hero.gif" alt="버섯 그루터기 원화가 큐웬 레이어로 나뉘고 보정·뼈·애니까지 이어지는 과정 애니메이션" width="800" height="300" fetchpriority="high">
+        <figcaption>주 예시인 버섯 그루터기. 원화 한 장, 큐웬 레이어 분할, 보정·뼈·애니 순서입니다. 파이프라인 렌더이며 게임 화면 녹화가 아닙니다.</figcaption>
+      </figure>
+      <div class="stats">
+      <div class="stat">
+        <div class="what">스파인 생성 1건 (원화 → 파츠·뼈·애니)</div>
+        <div class="num"><span class="before">약 1~2일</span><span class="arrow">→</span><span class="after">11.1분</span></div>
+        <div class="unit">생성 1건 중앙값(측정 94건) · 옛 값은 1종 수작업 체감 · 사람 검수 최대 약 15분 별도</div>
+        <details class="ev"><summary>근거</summary><div class="evbody">파이프라인 값은 작업 로그에서 직접 센 요청부터 완료까지의 시간입니다(94건, 최대 51.2분). 수작업 1~2일과 검수 15분은 담당자 체감·전언이고 측정값이 아닙니다. 단위가 달라 몇 배라고 말하지 않습니다.</div></details>
+      </div>
+      <div class="stat">
+        <div class="what">팀원 요청 글에서 첫 커밋까지</div>
+        <div class="num"><span class="before">약 25시간</span><span class="arrow">→</span><span class="after">19분</span></div>
+        <div class="unit">중앙값 · 루비 전 11건, 디스코드 호출 14건</div>
+        <details class="ev"><summary>근거</summary><div class="evbody">요청 글의 작성 시각과 그 건을 고친 첫 커밋의 작성 시각을 짝지었습니다. 커밋 메시지가 요청과 분명히 맞는 건만 셌습니다. 표본이 작고 요청 크기도 달라 배수로 환산하지 않습니다. <a href="#ruby-team">자세히</a></div></details>
+      </div>
+      <div class="stat">
+        <div class="what">팀원 호출로 루비가 만든 커밋</div>
+        <div class="num"><span class="after">31개</span><span class="arrow">·</span><span class="after">되돌림 0</span></div>
+        <div class="unit">게임 19 · 데이터 12 · 11/23~12/3, 팀원 4명 15건</div>
+        <details class="ev"><summary>근거</summary><div class="evbody">같은 기간 제 커밋의 3분의 2쯤입니다. git revert로 되돌린 커밋은 없고, 보고 글의 잘못된 용어를 정정한 것이 1건 있었습니다. <a href="#ruby-team">자세히</a></div></details>
+      </div>
+    </div>
+    </div>
+    <nav class="pindex" aria-label="프로젝트">
+      <a class="prow" href="#spine">
+        <span class="pno">프로젝트 01</span>
+        <span class="pt"><b>스파인 자동화 파이프라인</b><span>원화 한 장으로 파츠·뼈·애니까지 만듭니다. 식재료 엔티티 12종(원화 11장)의 애니 65개를 만들어 모두 게임에 넣었습니다.</span></span>
+        <span class="go">문제부터 보기</span>
+      </a>
+      <a class="prow" href="#ruby">
+        <span class="pno">프로젝트 02</span>
+        <span class="pt"><b>루비: 게임 제작 보조 에이전트</b><span>Claude Code 위에 직접 만든 에이전트입니다. 팀원이 디스코드에서 부르면 구현·확인·커밋·보고까지 이어집니다.</span></span>
+        <span class="go">문제부터 보기</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================== 갤러리 ===================== -->
+<section class="proj showcase" id="gallery">
+  <div class="wrap">
+    <div class="shead">
+    <div><div class="no">프로젝트 01 · 적용 사례</div>
+    <h2>식재료 엔티티 12종, 애니 65개</h2></div>
+    <div class="sintro">
+    <p>게임 데이터의 식재료 엔티티는 6계열의 일반형·강화형 12종입니다. 공작새우는 일반·강화가 같은 원화라 원화는 11장입니다. 모두 스파인 4.2 파일로 아트 팀에 전달했고 모두 게임에 반영됐습니다.</p>
+    <ul class="clean note">
+      <li><span class="badge repo">저장소에서 확인</span> 게임 저장소 파일을 파이프라인 출력과 직접 비교했습니다.</li>
+      <li><span class="badge run">결과 폴더 확인</span> 결과 폴더와 아트 팀 전달 기록으로만 확인했습니다.</li>
+    </ul>
+    <p class="note">GIF는 공격 계열 애니 하나입니다. 그림을 누르면 크게 봅니다.</p>
+    </div>
+    </div>
+
+    <div class="gal">
+      <div class="gcard"><div class="gif"><img src="../img/gal/mushroom_n.gif" alt="버섯그루터기 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>버섯그루터기 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
+        <p class="gtx">빠짐 0.71%로 합격선(1% 미만)을 통과한 두 종 중 하나입니다. 이동 애니가 없어 게임에서는 '포자 뿜기'를 이동 상태에 연결했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/mushroom_n_still.webp" alt="버섯그루터기 일반형 원화와 대기·공격 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/mushroom_s.gif" alt="버섯그루터기 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>버섯그루터기 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">뿌리·가지가 얽힌 고목형입니다. 원화와 색이 다른 곳이 6.44%에서 7.22%로 재보정 뒤 오히려 늘었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/mushroom_s_still.webp" alt="버섯그루터기 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/eggbug_n.gif" alt="계란벌레 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>계란벌레 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">애니 틈이 최대 217px로 작은 편입니다. 첫 보정에서 원화와 색이 다른 곳이 39.3%였는데, 재보정 세 번으로 9.7%까지 줄었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/eggbug_n_still.webp" alt="계란벌레 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/eggbug_s.gif" alt="계란벌레 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>계란벌레 · 강화형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">다리 8개가 바구니 둘레에 붙은 원화라 가장 어려웠습니다. 빠짐 3.10%, 메우지 못한 빈 덩어리 3곳, 덮치기 틈 3,820px로 가장 컸지만 게임에 들어가 있습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/eggbug_s_still.webp" alt="계란벌레 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/broom_plain.gif" alt="대파 빗자루 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>대파 빗자루 · 일반형</h4><div class="badges"><span class="badge repo">저장소에서 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">파츠 6개로 가장 단순합니다. 쓰러짐 애니가 반대로 돌아 곧게 서 보여, 눈으로 확인한 뒤 회전을 -40도로 고쳤습니다. 게임 파일이 파이프라인 출력과 완전히 같습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/broom_plain_still.webp" alt="대파 빗자루 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/broom_witch.gif" alt="대파 빗자루 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>대파 빗자루 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">마녀 모자를 쓴 빗자루입니다. 솔 묶음 파츠의 흰 안개 막이 자동 검사를 통과한 뒤에도 남아 있어, 눈으로 보고 코드로 지웠습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/broom_witch_still.webp" alt="대파 빗자루 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/radish_n.gif" alt="광대무 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>광대무 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 3</span></div>
+        <p class="gtx">유일하게 사람 리거식 리깅으로 넘긴 종입니다. 팔다리에 뼈를 여러 개 두는 방식으로 뼈가 35개라, 단순 리그만 내보내던 도구로는 처음에 파일을 만들지 못했습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/radish_n_still.webp" alt="광대무 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/radish_s.gif" alt="광대무 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>광대무 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge pass">빠짐 합격</span><span class="badge">애니 6</span></div>
+        <p class="gtx">빠짐 0.64%로 합격선을 통과한 또 하나의 종입니다. 아트 팀 동료의 요청으로 같은 방식의 리깅과 승인된 애니 6종을 만들었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/radish_s_still.webp" alt="광대무 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/golem_small.gif" alt="바다숲구조물 일반형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>바다숲구조물 · 일반형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">돌 몸통에 해초가 덮인 구조물입니다. 공격 애니의 팔 들기가 약해 잘 보이지 않는 점이 남았습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/golem_small_still.webp" alt="바다숲구조물 일반형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/golem_big.gif" alt="바다숲구조물 강화형 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>바다숲구조물 · 강화형</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 6</span></div>
+        <p class="gtx">틈 수치가 최대 2,441px로 크게 나오지만, 눈으로 보면 해초 가장자리를 따라 생긴 가는 선입니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/golem_big_still.webp" alt="바다숲구조물 강화형 정지 컷" loading="lazy"></div></details></div></div>
+
+      <div class="gcard"><div class="gif"><img src="../img/gal/peacock.gif" alt="공작새우 애니메이션" loading="lazy"></div><div class="meta">
+        <h4>공작새우 · 일반·강화 같은 원화</h4><div class="badges"><span class="badge run">결과 폴더 확인</span><span class="badge">애니 8</span></div>
+        <p class="gtx">처음 애니가 5개뿐이어서 이동·공격·스킬을 더해 8개가 되었습니다.</p>
+        <details class="ev"><summary>정지 컷</summary><div class="evbody"><img src="../img/gal/peacock_still.webp" alt="공작새우 정지 컷" loading="lazy"></div></details></div></div>
+    </div>
+
+    <p><b>사람이 손본 정도</b> 저장소에서 확인한 5종의 스파인을 파이프라인 출력과 비교했습니다. 파츠 그림은 픽셀까지 같고, 뼈 움직임 차이는 최대 0.1도였습니다. 차이는 편집기에서 다시 저장할 때 끝의 같은 값 키가 빠진 것뿐입니다. 저장소 밖에서 손본 것은 이 비교로 알 수 없습니다.</p>
+    <details class="more"><summary>12종 종합 그림과 표</summary><div class="in">
+      <figure><img src="../img/s_overview.webp" alt="식재료 엔티티 12종의 원화를 계열별로 모은 종합 그림" width="1600" height="810" loading="lazy"></figure>
+      <div class="tbl"><table>
+        <tr><th>엔티티</th><th>방식</th><th>애니</th><th>사람이 손본 정도</th><th>근거</th></tr>
+        <tr><td>버섯그루터기 일반·강화</td><td>큐웬 8레이어 + GPT 보정</td><td>6 / 6</td><td>그림·동작 수정 없음, 편집기 재저장만</td><td>저장소</td></tr>
+        <tr><td>계란벌레 일반·강화</td><td>같음</td><td>6 / 6</td><td>같음. 강화형 피격 끝 0.2초가 재저장으로 빠짐</td><td>저장소</td></tr>
+        <tr><td>대파 빗자루 일반형</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6</td><td>파이프라인 출력과 파일이 완전히 같음</td><td>저장소</td></tr>
+        <tr><td>대파 빗자루 강화형</td><td>같음</td><td>6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>광대무 일반·강화</td><td>큐웬 + GPT 보정 + 사람 리거식 리깅</td><td>3 / 6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>바다숲구조물 일반·강화</td><td>큐웬 + GPT 보정 + 애니 계획 승인</td><td>6 / 6</td><td>-</td><td>결과 폴더</td></tr>
+        <tr><td>공작새우</td><td>큐웬 + GPT 보정</td><td>8</td><td>-</td><td>결과 폴더</td></tr>
+      </table></div>
+    </div></details>
+
+    <h3 class="sub">품질을 가른 요인: 모델이 풀 것과 공정이 풀 것</h3>
+    <p>종별로 나온 문제를 모델이 좋아지면 같이 좋아질 것과 그렇지 않을 것으로 나눴습니다. 이 분류는 결과를 본 뒤 나눈 것입니다.</p>
+    <div class="factors">
+      <div class="factor">
+        <h4>공정·도구가 풀 것</h4>
+        <ul>
+          <li>첫 판 4종에 이동 애니가 없어 애니 6종을 기본 규칙으로 넣었습니다. 그 뒤 5종은 6종을 다 갖췄습니다.</li>
+          <li>결과 11개 중 7개에서 앞뒤가 반대인 쌍 9개를 찾아, 겹친 곳에서 원화 색과 맞는 쪽을 앞으로 두는 코드로 고쳤습니다.</li>
+          <li>내보내기 도구가 단순 리그만 지원해 광대무 일반형은 처음에 파일을 못 만들었습니다.</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>모델이 좋아지면 풀릴 것</h4>
+        <ul>
+          <li>재보정 뒤 빠짐 합격선을 통과한 것은 원화 11장 중 2장뿐이고, 5장은 오히려 늘었습니다.</li>
+          <li>큐웬 레이어에는 가려진 부분이 거의 없었습니다(0~6px). 광대무 강화형은 원화 픽셀의 13.27%가 어느 레이어에도 없었습니다.</li>
+          <li>다리가 많거나 사람과 먼 형태일수록 빈 덩어리가 남고 틈이 컸습니다.</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>사람이 기준을 정할 것</h4>
+        <ul>
+          <li>수치 합격선은 빠짐 1% 하나였고, 실제 합격 판단은 사람 눈이 했습니다.</li>
+          <li>광대무는 "더 우스꽝스럽게" 해 달라는 요청으로 애니를 다시 만들었습니다.</li>
+          <li>앞뒤 순서를 고치면 한쪽이 나아지고 다른 쪽이 가려지는 경우, 선택은 사람이 합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="more"><summary>요인별 근거 표 전체</summary><div class="in">
+      <div class="tbl"><table>
+        <tr><th>분류</th><th>요인</th><th>무엇이 있었나</th><th>근거가 된 종과 수치</th></tr>
+        <tr><td>공정</td><td>게임 쪽 요구(상태 6종)</td><td>이동 상태에 포자 뿜기·포자 터뜨리기·종종 도망·덮치기를 대신 연결. 버섯 강화형은 스킬 상태가 빔</td><td>버섯·계란벌레 4종, 공작새우 5개에서 8개</td></tr>
+        <tr><td>공정</td><td>파일 형식·전달</td><td>뼈 하나에 파츠 하나인 단순 리그만 지원. 편집기 재저장 때 끝의 같은 값 키가 빠짐</td><td>광대무 일반형, 계란벌레 강화형 피격 1.8초에서 1.6초</td></tr>
+        <tr><td>공정</td><td>검사 지표의 한계</td><td>같은 색 겹침도 중복으로 셈. 틈 수치는 덩어리 틈과 가는 선을 구분 못 함</td><td>버섯 일반형 11쌍에서 14쌍(진짜 중복 0), 바다숲구조물 강화형 2,441px</td></tr>
+        <tr><td>공정</td><td>원화 조건</td><td>앞뒤가 서로 얽힌 파츠는 어떤 순서로 쌓아도 원화와 맞출 수 없음</td><td>빗자루 강화형 약초·밧줄과 솔, 계란벌레 머리와 알</td></tr>
+        <tr><td>모델</td><td>가려진 곳 그리기</td><td>앞뒤 순서를 고쳐도 오차는 2~4%만 줄었고, 파츠별 최선만 골라도 평균 밝기 차이 15~28 아래로 안 내려감</td><td>7종(공작새우 19.62에서 19.13), 광대무 깃 약 30px 밀림</td></tr>
+        <tr><td>모델</td><td>분할 모델 교체</td><td>SAM 시기 조각 29~103개, 큐웬 시기 파츠 9~11개. 같은 때 '8장' 규칙도 넣어 모델 덕분이라고만 말할 수 없음</td><td>계란벌레 강화형 103개에서 9개</td></tr>
+        <tr><td>모델</td><td>채우기 모델 교체(GPT에서 Grok)</td><td>애니 6개 틈이 모두 약 4배 커짐. 뼈도 새로 심어서 약한 근거</td><td>광대무 강화형 공격 274px에서 3,358px</td></tr>
+      </table></div>
+      <p class="note">표본은 원화 11장이고 종마다 한 번씩 돌린 결과입니다.</p>
+    </div></details>
+    <p>모델 쪽 요인은 더 나은 모델이 나오면 같은 파이프라인에 끼워 바로 시험할 수 있게 단계를 나눠 두었습니다. 공정 쪽 요인은 규칙과 도구로 풀었고, 기준은 승인 단계와 아트 검수에 남겼습니다.</p>
+  </div>
+</section>
+
+<!-- ===================== 01 스파인 ===================== -->
+<section class="proj" id="spine">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <div class="no">프로젝트 01</div>
+        <h2>스파인 자동화 파이프라인</h2>
+        <p class="sum">원화 한 장으로 스파인 파츠·뼈·애니메이션까지 만드는 파이프라인을 설계하고 구현했습니다.</p>
+        <div class="role"><b>제 역할</b> 문제 정의, 파이프라인 설계와 구현(Claude Code 등 AI 코딩 에이전트 활용), 실험 계획과 합격선 결정, 아트 팀 피드백 반영</div>
+      </div>
+      <figure class="illu">
+        <img src="../img/art/spine.webp" alt="일러스트: 종이 오리기로 만든 추상 생물이 조각으로 나뉘어 관절 점으로 이어진 분해도" width="1248" height="832" loading="lazy">
+        <figcaption>파츠 분해 개념 그림, AI 생성(Grok)</figcaption>
+      </figure>
+    </div>
+
+    <div class="story">
+      <!-- 문제 -->
+      <div class="step">
+        <div class="tag problem"><span>문제</span><h3>일정 초과</h3></div>
+        <div class="body">
+          <h3>콘텐츠가 늘어 출시 한 달 전 스파인 작업이 아트 팀 일정을 넘어섰습니다</h3>
+          <p>11월 16일 아트 회의에서 기획자·아트 팀과 방향을 정했습니다. 식재료 엔티티 같은 잡몹은 원화만 넣으면 기초 애니까지 자동으로 만들고, 아낀 아트 팀 시간은 주요 캐릭터에 쓰기로 했습니다.</p>
+          <p>병목은 뼈를 심기 전 단계였습니다. 원화를 파츠로 나누고, 다른 파츠에 가려진 곳을 채우는 일입니다.</p>
+          <div class="callout"><b>목표</b> 여러 화풍의 원화 한 장에서 애니메이션까지 만들어 실제로 쓰는 것. 실사용 기준은 식재료 엔티티의 단순 스파인 작업을 대신하는 것입니다.</div>
+        </div>
+      </div>
+
+      <!-- 결과 한눈에 -->
+      <div class="step">
+        <div class="tag result"><span>결과 먼저</span><h3>규모</h3></div>
+        <div class="body">
+          <h3>원화 11장이 애니 65개가 되어 게임에 들어갔습니다</h3>
+          <div class="mini">
+            <div><b>12종 · 65개</b><span>식재료 엔티티(원화 11장), 애니 수, 모두 게임 반영</span></div>
+            <div><b>1.50% → 0.71%</b><span>버섯 그루터기 빠짐 비율, 합격선 1% 미만 통과</span></div>
+            <div><b>약 $0.037</b><span>GPT 그림 API 건당 평균(522회 $19.27)</span></div>
+          </div>
+          <details class="ev"><summary>근거</summary><div class="evbody">처리 범위는 게임 저장소 커밋과 파이프라인 결과 폴더로 확인했습니다. 종별 근거 수준은 <a href="#gallery">식재료 엔티티 절</a>에 있습니다. GPT 비용은 API 사용 기록(11-16~11-30)에서 센 값입니다.</div></details>
+        </div>
+      </div>
+
+      <!-- 작동 방식 -->
+      <div class="step">
+        <div class="tag"><span>작동 방식</span><h3>원화에서 애니까지 6단계</h3></div>
+        <div class="body">
+          <h3>코드는 모델이 낸 결과를 재기만 합니다</h3>
+          <div class="callout">원칙은 하나입니다. <b>정적 코드로 파츠를 자르지 않습니다.</b> 파츠 모양은 큐웬 레이어와 GPT 보정이 정하고, 코드는 그 결과가 원화를 해치지 않는지 픽셀 단위로 잽니다. SAM 기반으로 자르는 시도가 연달아 기준에 못 미친 것을 보고 정했습니다.</div>
+          <figure>
+            <img src="../img/s_flow.webp" alt="파이프라인 8단계와 사람이 판단하는 두 지점을 그린 흐름도" width="1600" height="784" loading="lazy">
+            <figcaption>파이프라인 8단계. 주황 ◆ 두 곳에서 사람이 판단합니다. 6단계 애니 계획 승인, 8단계 아트 팀 검수입니다.</figcaption>
+          </figure>
+
+          <ol class="pipe">
+            <li>
+              <h4>원화 한 장을 읽습니다</h4>
+              <p>입력은 일러스트 한 장뿐입니다. Claude가 그림을 읽고 레이어 분할에 참고할 영어 설명과 어울리는 애니 후보를 적어 둡니다.</p>
+              <figure class="fs"><img src="../img/s_src.webp" alt="버섯 그루터기 원화" width="900" height="819" loading="lazy"><figcaption>입력 원화</figcaption></figure>
+            </li>
+            <li>
+              <h4>큐웬으로 8개 레이어로 나눕니다</h4>
+              <p>Qwen-Image-Layered(이하 큐웬)는 그림 한 장을 여러 투명 레이어로 나누는 모델입니다. 클라우드 GPU에서 4비트로 돌려 8개 레이어를 받습니다.</p>
+              <figure class="fm"><img src="../img/s_layers.webp" alt="원화와 큐웬 레이어 8장을 격자로 놓은 그림" width="1000" height="997" loading="lazy"><figcaption>원화와 큐웬 8개 레이어. 레이어 2는 몸통·가지 팔·이끼, 1·7은 버섯, 3은 얼굴 구멍과 눈입니다. 0·4·6은 실루엣 바탕, 흐린 막, 외곽선뿐이라 쓰지 않습니다.</figcaption></figure>
+            </li>
+            <li>
+              <h4>Claude가 쓸 레이어를 고릅니다</h4>
+              <p>Claude가 레이어 시트를 보고 어느 레이어를 어떤 파츠로 쓸지 정합니다. 파츠 이름, 앞뒤 순서, GPT에게 줄 지시를 함께 적습니다. 지시는 지킬 것, 채울 것, 지울 것, 다른 파츠라 그리지 말 것으로 나뉩니다.</p>
+              <details class="more"><summary>버섯 그루터기 파츠 고르기 결과 표</summary><div class="in"><div class="tbl"><table>
+                <tr><th>파츠</th><th>쓴 레이어</th><th>비고</th></tr>
+                <tr><td>왼쪽·오른쪽 가지 팔</td><td>2</td><td>몸통에 가려진 팔 밑동까지 채울 대상</td></tr>
+                <tr><td>그루터기 몸통</td><td>2 + 5</td><td>가장 많이 가려진 파츠</td></tr>
+                <tr><td>얼굴 구멍 · 노란 눈 두 개</td><td>3</td><td>눈은 몸통과 따로 깜빡임</td></tr>
+                <tr><td>위·왼쪽 작은 버섯 무리</td><td>1 + 7</td><td></td></tr>
+                <tr><td>큰 빨간 점박이 버섯</td><td>7</td><td></td></tr>
+                <tr><td>왼쪽 옆 버섯 · 오른쪽 버섯 무리</td><td>7</td><td></td></tr>
+                <tr><td>윗면 이끼</td><td>2 + 5</td><td></td></tr>
+                <tr><td>버섯 뒤 이끼 둔덕</td><td>없음</td><td>검사에서 빠짐으로 잡혀 Claude가 새로 더한 파츠</td></tr>
+              </table></div></div></details>
+            </li>
+            <li>
+              <h4>GPT 이미지로 가려진 곳을 채웁니다</h4>
+              <p>파츠마다 GPT 이미지 모델에게 원화 전체와 그 파츠의 레이어를 함께 보여 주고, 가려진 곳을 채운 투명 배경 파츠를 받습니다.</p>
+              <figure><img src="../img/s_fill.webp" alt="큐웬 레이어와 보정 후 파츠를 나란히 놓은 띠 그림" width="1600" height="256" loading="lazy"><figcaption>큐웬 레이어와 보정 후 파츠. 가지 팔은 몸통에 가려진 밑동이 이어지고, 버섯은 잘린 자리 없이 온전한 갓과 줄기로 그려집니다.</figcaption></figure>
+            </li>
+            <li>
+              <h4>수치와 눈으로 검사합니다</h4>
+              <p>먼저 세 값을 잽니다. 두 파츠가 같은 자리에 같은 그림을 가졌는지(중복), 원화에 있는데 조립 결과에 없는 곳이 있는지(빠짐), 원화 윤곽 밖으로 넘쳤는지(바깥)입니다. 그다음 Claude가 조립 그림을 보고 문제 있는 파츠만 GPT에게 다시 보냅니다. 재보정은 최대 세 번입니다.</p>
+              <figure class="fm"><img src="../img/s_assembled.webp" alt="보정된 파츠 11개와 원화, 조립 결과를 한 장에 모은 그림" width="1400" height="1142" loading="lazy"><figcaption>위는 보정된 파츠 11개, 아래 왼쪽은 원화, 아래 오른쪽은 조립 결과입니다. 눈빛 번짐과 이끼 외곽선이 원화보다 진해진 흔적이 남아 있습니다.</figcaption></figure>
+            </li>
+            <li class="human">
+              <h4>뼈와 애니를 만듭니다. 애니 계획은 승인받습니다</h4>
+              <p>Claude가 파츠를 보고 뼈 구조와 키프레임을 정합니다. 애니는 이름·길이·키 포즈 계획을 먼저 보여 승인받은 뒤에 만듭니다. 기본은 대기·이동·공격·스킬·피격·사망 6종입니다.</p>
+              <div class="grid3">
+                <figure><img src="../img/s_spore.gif" alt="버섯 그루터기 포자 뿜기 애니메이션" width="320" height="320" loading="lazy"><figcaption>포자 뿜기</figcaption></figure>
+                <figure><img src="../img/s_sprout.gif" alt="버섯 그루터기 버섯 쑥쑥 애니메이션" width="320" height="320" loading="lazy"><figcaption>버섯 쑥쑥</figcaption></figure>
+                <figure><img src="../img/s_slam.gif" alt="버섯 그루터기 가지 내려치기 애니메이션" width="320" height="299" loading="lazy"><figcaption>가지 내려치기</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 시도 -->
+      <div class="step" id="spine-tries">
+        <div class="tag try"><span>시도</span><h3>SAM에서 큐웬으로</h3></div>
+        <div class="body">
+          <h3>분절 경계를 2주 고친 끝에 방향을 바꿨습니다</h3>
+          <p>처음에는 SAM 2.1(Meta의 분할 모델)로 파츠를 자르고 로컬 Z-Image로 가려진 곳을 채웠습니다. 시험용 마녀 그림을 5.7분에 20파츠로 나눴지만 띠·소매 경계가 틀렸습니다. 기준에 못 미친 시도는 접었습니다.</p>
+          <ul class="tries">
+            <li><span class="v no">기각</span><div><b>SAM 3로 교체</b> 경계가 그림 선 위에 놓이는 비율이 SAM 2.1보다 낮았습니다. 고블린 47.6%에서 38.0%, 마녀 61.2%에서 51.6%입니다.</div></li>
+            <li><span class="v no">연결 안 함</span><div><b>스파인 데이터로 SAM 디코더 학습(2시간 53분)</b> 평가 점수는 0.876에서 0.892로 올랐지만, 실제 원화에서는 조각이 2개에서 5개로 늘었습니다.</div></li>
+            <li><span class="v hold">옵션만</span><div><b>경계 먼저 계획</b> 새 그림을 포함한 경계 일치도(mIoU)가 0.498에서 0.459로 떨어져 사전 기준에 불합격했습니다.</div></li>
+            <li><span class="v no">기본에서 끔</span><div><b>메시 AI와 모양 모델</b> 마녀 그림의 틈 점수가 57.98로 합격선 14.47보다 컸습니다(낮을수록 좋음). 세 차례 고쳐도 불합격이었습니다.</div></li>
+            <li><span class="v no">불합격</span><div><b>오퍼스(Claude 대형 모델)로 경계 다듬기</b> 7장 평균 오류가 7.22%에서 12.55%로 오히려 나빠졌습니다.</div></li>
+            <li><span class="v no">접음</span><div><b>다른 채우기 모델 병렬 시험</b> 그림 차이 점수 LPIPS(낮을수록 비슷함)가 klein 0.620, 교체 파츠 0.315로 각 기준 0.438, 0.292보다 나빴습니다. H3·LaMa는 라이선스를 확인하고 시작 전에 멈췄습니다($0).</div></li>
+            <li><span class="v hold">교체 후보 아님</span><div><b>ControlNet 채우기판과 LoRA 비교(93사례)</b> LPIPS는 0.230 대 0.414로 좋았지만, 미리 정한 5조건 중 하나를 통과하지 못해 규칙대로 판정했습니다.</div></li>
+            <li><span class="v ok">채택</span><div><b>큐웬 8레이어 + GPT 보정 + 수치 검사</b> 11월 26일부터 분할을 큐웬에 맡기고 코드는 재기만 하게 바꿨습니다. 4·5·6 레이어 시험을 거쳐 11월 29일 확정했습니다.</div></li>
+          </ul>
+          <details class="ev"><summary>근거</summary><div class="evbody">결과 숫자와 실패 기록의 원본은 <a href="https://app.notion.com/p/AI-12-02-42ada2f6535981cda93ccf1dfa4062d3" target="_blank" rel="noopener">노션 개발 일지</a>에 있습니다.</div></details>
+          <details class="more"><summary>옛 방식(SAM 2.1 + Z-Image) 결과 보기</summary><div class="in">
+            <figure><img src="../img/s_witch_old.webp" alt="옛 방식으로 만든 도트 마녀 흉상의 파츠 시트와 리깅, 애니 프레임" width="1600" height="715" loading="lazy"><figcaption>옛 방식으로 만든 결과입니다. 원화는 로컬 Z-Image 터보로 직접 만든 도트 마녀 흉상이고, 파츠 시트·선 뼈 리깅·애니 5종 프레임 순서입니다.</figcaption></figure>
+            <figure><img src="../img/s_tries.webp" alt="11월 12일부터 12월 1일까지 시도와 판정을 정리한 표" width="1600" height="777" loading="lazy"><figcaption>날짜별 시도와 판정 표. 녹색은 채택, 빨강은 접은 시도입니다.</figcaption></figure>
+            <p class="note">접은 계획 하나 더: 분절·원화 생성을 직접 학습하는 '나만의 스파인 AI'는 계획서까지 썼지만 데이터를 모으지 못해 진행하지 않았습니다.</p>
+          </div></details>
+        </div>
+      </div>
+
+      <!-- 검증 -->
+      <div class="step" id="spine-verify">
+        <div class="tag result"><span>결과 · 검증</span><h3>검증 기준</h3></div>
+        <div class="body">
+          <h3>두 캐릭터 중 빠짐 합격선(1% 미만)을 통과한 것은 버섯 그루터기뿐입니다</h3>
+          <p>같은 검사를 두 캐릭터에 돌렸습니다. 값이 작을수록 원화와 가깝습니다. 합격선은 미리 정한 파이프라인 문서의 '검증 기준' 값만 썼고, 값이 없는 지표는 '미정'으로 두었습니다. 결과를 본 뒤 기준을 맞추지 않았습니다.</p>
+          <div class="tbl"><table>
+            <tr><th>캐릭터</th><th>지표</th><th>처음 → 끝(4라운드)</th><th>합격선</th><th>판정</th></tr>
+            <tr><td>버섯 그루터기 (파츠 11)</td><td>빠짐</td><td>1.50% → 0.71%</td><td>1% 미만</td><td class="pass">통과</td></tr>
+            <tr><td></td><td>진짜 중복</td><td>1쌍 → 0쌍</td><td>이전 방식 이하(0쌍)</td><td class="pass">통과</td></tr>
+            <tr><td></td><td>원화와 색이 다른 곳</td><td>2.42% → 2.41%</td><td>미정</td><td class="tbd">미정, 이전 방식보다 0.06%p 나쁨</td></tr>
+            <tr><td>광대무 (파츠 9)</td><td>빠짐</td><td>1.94% → 2.15%</td><td>1% 미만</td><td class="fail">불합격, 미해결</td></tr>
+            <tr><td></td><td>진짜 중복</td><td>0쌍 → 0쌍</td><td>이전 방식 이하</td><td class="pass">통과</td></tr>
+            <tr><td></td><td>원화와 색이 다른 곳</td><td>24.6% → 15.6%</td><td>미정</td><td class="tbd">미정, 줄어듦</td></tr>
+          </table></div>
+          <p>광대무는 미해결 사례입니다. 재보정만으로는 빠짐이 줄지 않았습니다. 수치 검증 사례가 두 캐릭터뿐이라, 여러 화풍 전반에 통한다고 말하지 않습니다.</p>
+          <p><b>합격선 다시 잡기.</b> 11장 중 9장이 빠짐 1%를 넘었는데도 사람이 통과시켰다면, 1%라는 선이 실제 품질 판단과 맞지 않았다는 뜻입니다. 사람이 통과시킨 11장의 빠짐 분포를 기준으로 합격선을 다시 잡고, 다음 캐릭터부터 그 선으로 미리 판정해 사람 판단과 얼마나 맞는지 재겠습니다.</p>
+          <details class="ev"><summary>근거와 나머지 지표</summary><div class="evbody">
+            바깥으로 넘침은 버섯 0.02%에서 0.02%, 광대무 0.74%에서 0.49%이고 합격선은 미정입니다. 진짜 중복은 작은 파츠의 50% 이상이 겹친 쌍입니다. 버섯의 겹친 쌍은 파츠 10개 때 11쌍, 11개 때 14쌍이었지만 진짜 중복은 0쌍입니다. 이전 방식의 빠짐은 0.82%였습니다.
+            <figure><img src="../img/s_verify.webp" alt="수치 검증 표와 빠짐 비율 막대그래프" width="1600" height="935" loading="lazy"></figure>
+          </div></details>
+          <h4>애니를 돌린 뒤 파츠 사이 틈도 잽니다</h4>
+          <p>버섯 그루터기 최신 리깅의 세 애니는 틈이 최대 47~530픽셀입니다. 캐릭터 면적 271,916픽셀의 0.17~1.95‰입니다. 첫 버전 리깅에서는 피격·쓰러짐·가지 내려치기가 0·711·420픽셀이었고, 광대무는 236~602픽셀이었습니다.</p>
+        </div>
+      </div>
+
+      <!-- 시간과 비용 -->
+      <div class="step" id="spine-cost">
+        <div class="tag result"><span>결과 · 시간과 비용</span><h3>로그에서 직접 셌습니다</h3></div>
+        <div class="body">
+          <h3>1건 중앙값 11.1분, GPT 그림 건당 약 $0.037</h3>
+          <div class="tbl"><table>
+            <tr><th>항목</th><th>값</th><th>근거</th></tr>
+            <tr><td>생성 1건 (요청부터 완료까지)</td><td>중앙값 11.1분, 최대 51.2분 (94건)</td><td class="src">작업 로그 직접 집계, 11-13~12-01</td></tr>
+            <tr><td>기존 파츠로 애니만 추가</td><td>중앙값 2.4분 (성공 14건)</td><td class="src">작업 로그, 11-13~11-20</td></tr>
+            <tr><td>큐웬 분할</td><td>장당 약 5.8분 (21장 121.4분)</td><td class="src">클라우드 비용 기록, 11-29~11-30</td></tr>
+            <tr><td>새로 자르는 작업(옛 SAM 방식)</td><td>중앙값 19.8분 (성공 23건)</td><td class="src">작업 로그, 11-13~11-20</td></tr>
+            <tr><td>사람 검수</td><td>1종당 최대 약 15분</td><td class="src">담당자 전언, 측정 아님</td></tr>
+            <tr><td>수작업 (이전)</td><td>1종당 약 1~2일</td><td class="src">담당자 체감, 측정 아님</td></tr>
+            <tr><td>GPT 그림 API</td><td>522회 $19.27, 건당 약 $0.037</td><td class="src">API 사용 기록, 11-16~11-30</td></tr>
+            <tr><td>큐웬 레이어 분할</td><td>장당 평균 약 $0.086, 묶음별 $0.02~0.23</td><td class="src">클라우드 비용 기록</td></tr>
+            <tr><td>클라우드 GPU 전체</td><td>32회 약 1,308분, 약 $19</td><td class="src">실행 시간 × 시간당 $0.89 추정, 청구서 아님</td></tr>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- 사람 승인 -->
+      <div class="step" id="spine-human">
+        <div class="tag"><span>판단</span><h3>사람이 멈추는 곳</h3></div>
+        <div class="body">
+          <h3>모델에 맡기지 않은 결정</h3>
+          <p>파츠를 고르고 지시문·뼈·키프레임을 쓰는 일은 Claude·GPT·큐웬이 합니다. 무엇을 목표로 하고 어떤 결과를 받아들일지는 제가 정했습니다.</p>
+          <div class="grid2">
+            <div>
+              <ul class="clean">
+                <li><b>'포장' 판정</b> GPT 덧그림으로 틈을 줄인 안은 수치가 좋아 보였지만, 문제를 덮은 것으로 판단했습니다. 메시 AI는 유지하고 틈 자체를 고치는 쪽을 택했고, 덧그림 결과에는 채운 넓이를 같이 적게 했습니다.</li>
+                <li><b>출력 규칙 5개</b> 조립해도 실루엣 막이 남지 않을 것, 같은 그림을 두 파츠에 두지 않을 것, 임의로 빼먹지 않을 것, 파츠 시트와 조립 결과를 한 장으로 낼 것, 큐웬은 8장으로 나눌 것.</li>
+                      </ul>
+            </div>
+            <figure class="illu plain"><img src="../img/art/check.webp" alt="일러스트: 자동 기계 팔 사이 컨베이어에서 사람 손이 주황 마름모 표시로 패널 하나를 멈춰 세우는 모습" width="1248" height="832" loading="lazy"><figcaption>사람 승인 지점 개념 그림, AI 생성(Grok)</figcaption></figure>
+          </div>
+          <p>멈추는 곳은 애니 계획 승인과 아트 팀 검수입니다. 승인은 엉뚱한 애니를 만들고 버리는 일을 막고, 검수에서는 수치 검사가 못 잡는 화풍·움직임 품질을 사람이 판단합니다.</p>
+        </div>
+      </div>
+
+      <!-- 협업 -->
+      <div class="step" id="spine-art">
+        <div class="tag"><span>협업</span><h3>아트 팀 피드백</h3></div>
+        <div class="body">
+          <h3>요청받은 날 선 뼈를 만들어 기본으로 켰습니다</h3>
+          <p>첫 결과를 아트 팀에 보인 11월 16일부터 피드백을 받았습니다. 분절 과다, 메시 과다, 뼈가 점으로만 심어짐, 결과 파일 전달 형식 등입니다.</p>
+          <p>아트 팀 동료가 동작·메시 작업에는 길쭉한 선 뼈가 필요하다고 요청했습니다. 결과물의 뼈는 모두 점이었습니다. 같은 날 길이·회전이 있는 선 뼈를 구현해 기본으로 켰고, 몸 중심인 root·hip만 점으로 남겼습니다. 그날 동료가 뼈·메시를 손으로 다시 잡고 자동 애니의 키프레임을 옮겨 넣어 보았고, 표현에 큰 문제가 없다는 확인을 받았습니다.</p>
+          <figure class="fm"><img src="../img/s_linebones.webp" alt="모든 뼈가 점인 이전 리깅과 선 뼈 리깅을 나란히 비교한 그림" width="1090" height="1200" loading="lazy"><figcaption>선 뼈 전후. 왼쪽은 모든 뼈가 점, 오른쪽은 선 뼈입니다. 노랑은 점으로 남긴 root·hip입니다.</figcaption></figure>
+          <p>11월 24일부터는 원화가 나오면 아트 팀이 제 작업 채널에 직접 요청을 남기고, 제가 만든 에이전트 루비가 파이프라인을 돌립니다.</p>
+          <blockquote>"루비야 첨부된 그림 하나당 추천하는 스파인 동작 세 개씩 뽑아서 디코에 올려줘"<cite>아트 팀 동료, 11-24</cite></blockquote>
+          <p>크리처형 원화는 파츠 사이 갈라짐이 남는다는 한계를 미리 알렸습니다. 일단 진행해 빌드에서 확인하고, 심하면 고치기로 아트 팀과 합의했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 배운 점 -->
+      <div class="step">
+        <div class="tag learn"><span>배운 점</span><h3>다음에도 쓰는 규칙</h3></div>
+        <div class="body">
+          <h3>숫자를 믿기 전에 확인하는 세 가지</h3>
+          <ul class="clean">
+            <li>합격선과 그만두기 규칙을 실험 전에 사전 계획서로 고정합니다.</li>
+            <li>수치가 좋아 보여도, 문제를 고쳤는지 덮었는지를 따로 봅니다.</li>
+            <li>모델·데이터 라이선스는 쓰기 전에 확인합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 한계 -->
+      <div class="step">
+        <div class="tag problem"><span>한계</span><h3>남은 문제</h3></div>
+        <div class="body">
+          <h3>한계와 다음 단계</h3>
+          <ul class="clean">
+            <li>GPT 보정은 파츠를 처음부터 다시 그리는 방식이라 원화와 조금 달라집니다. 광대무 몸통 모양이 바뀌거나, 버섯 그루터기의 눈빛 번짐·이끼 외곽선이 진해지는 식입니다.</li>
+            <li>같은 색끼리 겹친 정상적인 채움도 수치 검사는 중복으로 잡습니다. 그래서 낮은 값은 Claude가 눈으로 판단합니다.</li>
+            <li>애니 첫 버전은 파츠를 통째로 변형해 움직임이 단순합니다. IK(끝점을 끌면 관절이 따라 굽는 방식), 3뼈 팔다리, 늘어나는 메시 리깅은 개선 중입니다.</li>
+            <li>파츠 고르기와 키프레임은 LLM 판단에 달려 있어 모델이 바뀌면 결과도 흔들립니다. 보완하려고 로컬에서 도는 경계 모델을 연구하고 있습니다.</li>
+          </ul>
+          <p><b>다음 단계</b> 사람이 통과시킨 데이터로 경계 모델 이어 학습을 다시 시험하고(진행 중), 합성 원화로 학습 데이터를 늘리고(진행 중), 경계 모델이 정한 레이어 수로 큐웬을 돌려 비교합니다.</p>
+          <details class="more"><summary>부록: 기각된 모델과 기술 스택</summary><div class="in">
+            <p><b>SAM 3</b> 라이선스는 상업 사용을 막지 않지만 공식 가중치가 접근 승인제라 바로 쓸 수 없었습니다. 글자 프롬프트 방식은 계획서를 먼저 썼지만 가중치 접근이 거절되어 실행하지 못했습니다. 승인되면 같은 계획서로 다시 시험할 수 있습니다.</p>
+            <p><b>See-Through</b> 만화풍 사람 얼굴만 나눌 수 있어 비인간형 식재료에는 쓸 수 없었습니다.</p>
+            <p><b>경계 모델</b> 레이어를 몇 장으로 나눌지, 같은 색끼리 붙은 경계는 아직 약해서 경계 확률 모델을 따로 연구하고 있습니다.</p>
+            <div class="tbl"><table>
+              <tr><th>구성</th><th>쓰임</th></tr>
+              <tr><td>Qwen-Image-Layered (클라우드 GPU)</td><td>한 그림을 8개 레이어로 분할(4비트, 30단계)</td></tr>
+              <tr><td>Claude</td><td>그림 읽기, 레이어·파츠 고르기와 GPT 지시문, 검사 판정, 뼈 배치, 애니 키프레임</td></tr>
+              <tr><td>GPT 이미지</td><td>파츠별 가려진 곳 채우기. 버섯 그루터기는 파츠용 15번과 추가 그림 2장</td></tr>
+              <tr><td>수치 검사 코드</td><td>중복·빠짐·바깥 비율, 조립 오차, 애니 중 파츠 틈 측정</td></tr>
+              <tr><td>SAM 2.1 · Z-Image (로컬)</td><td>초기 방식. 지금은 경계·채우기 시험용</td></tr>
+            </table></div>
+            <figure><img src="../img/s_cost.webp" alt="작업 로그에서 센 시간과 비용 요약 카드" width="1600" height="816" loading="lazy"><figcaption>시간·비용 요약 그림. 주황 칸은 측정값이 아닙니다.</figcaption></figure>
+          </div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 루비 ===================== -->
+<section class="proj" id="ruby">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <div class="no">프로젝트 02</div>
+        <h2>루비: Claude Code로 만든 게임 제작 보조 에이전트</h2>
+        <p class="sum">Claude Code 위에 한국어 PC 비서 루비를 직접 만들어, 팀의 플레이 테스트(QA)와 팀원 요청 반영을 자동화했습니다.</p>
+        <div class="role"><b>제 역할</b> 문제 정의, 루비 설계와 구현, 자동화 범위와 사람 승인 지점 결정, 효과 측정과 실험 중단 판단. 코드는 Claude Code로 쓴 Python 96개 파일, 약 3.9만 줄입니다.
+          <details class="ev"><summary>코드 품질은 어떻게 지켰나</summary><div class="evbody">바뀐 파일은 컴파일 검사를 통과해야 재시작되고, 라우팅·디스코드 처리에는 단위 시험 66개가 있습니다. 루비가 자기 코드를 스스로 고친 234건은 고치기 전 파일을 떠 두고, 시험한 뒤 유지하거나 되돌렸습니다. 3.9만 줄을 제가 한 줄씩 검토한 것은 아닙니다.</div></details>
+        </div>
+      </div>
+      <figure class="illu">
+        <img src="../img/art/ruby.webp" alt="일러스트: 책상 위 작은 비서 구슬 주위로 게임 창과 말풍선이 떠 있고 선이 체크 표시로 이어지는 모습" width="1248" height="832" loading="lazy">
+        <figcaption>에이전트 개념 그림, AI 생성(Grok)</figcaption>
+      </figure>
+    </div>
+
+    <div class="story">
+      <div class="step">
+        <div class="tag problem"><span>문제</span><h3>막힌 곳</h3></div>
+        <div class="body">
+          <h3>창 하나짜리 테스트와 끊임없는 작은 요청이 병목이었습니다</h3>
+          <p>출시가 가까워지며 카드·요리·이벤트 조합이 늘어, 창 하나로 돌려 보는 테스트로는 화면 가림이나 멈춤을 제때 찾기 어려웠습니다. 기획·데이터 팀원의 작은 요청은 디스코드와 시트로 계속 들어와, 그때마다 하던 일을 멈춰야 했습니다.</p>
+          <div class="callout"><b>목표</b> 반복되는 테스트와 작은 요청은 에이전트가 끝까지 처리하고, 사람은 판단이 필요한 곳에서만 멈춰 세웁니다.</div>
+          <div class="tbl"><table>
+            <tr><th>비교 항목</th><th>이전</th><th>루비 이후</th></tr>
+            <tr><td>팀원 요청 글에서 첫 커밋까지 (중앙값)</td><td>루비 전(5~9월) 약 25시간, 11건<br>도입 초기(10월 초) 89분, 12건</td><td><b>19분</b>, 14건</td></tr>
+            <tr><td>플레이 테스트</td><td>사람이 게임 창 1개를 직접 조작 (시간 기록 없음)</td><td>게임 창 2~8개 동시 자동 플레이</td></tr>
+            <tr><td>QA로 찾은 문제 처리</td><td>-</td><td>오토파일럿 QA 17건 모두 수정 · 화면 인식 QA 후보 약 56건 중 커밋으로 고친 것 약 7건</td></tr>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag"><span>구조</span><h3>요청에서 보고까지</h3></div>
+        <div class="body">
+          <h3>Claude Code(CLI)를 Python으로 감쌌습니다</h3>
+          <p>요청은 제 음성·폰 앱과 팀 디스코드·개선사항 시트에서 들어옵니다. 메인 에이전트는 일을 시작하기 전에 원하는 것·대상·끝 기준을 정리합니다. 끝나면 컴파일·테스트 결과나 게임 스크린샷을 붙여 보고합니다. 일은 오퍼스·소넷·하이쿠(Claude 대형·중형·소형 모델) 하위 에이전트에 난이도별로 나눕니다.</p>
+          <figure><img src="../img/r1_ruby_flow.webp" alt="루비 구조도: 들어오는 곳, 준비, 메인 에이전트, 확인, 사람 승인, 보고, 남기는 기록" width="1600" height="1000" loading="lazy"><figcaption>요청이 들어와서 보고되기까지. 주황 ◆은 사람이 판단·승인하는 지점입니다.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="step" id="ruby-team">
+        <div class="tag try"><span>시도</span><h3>팀 요청 자동 반영</h3></div>
+        <div class="body">
+          <h3>11월 23일부터 디스코드 호출 14건이 첫 커밋까지 중앙값 19분 걸렸습니다</h3>
+          <p>10월 8일에는 개선사항 시트의 제 담당 새 행을, 10월 10일에는 오류·개선 보고 채널의 새 글을 루비에게 넘기게 했습니다. 11월 23일부터는 팀원이 디스코드 스레드에서 "루비야 ~해줘"라고 부르면 루비가 구현·확인·커밋·푸시를 하고, 같은 스레드에 커밋 해시를 붙여 보고합니다.</p>
+          <div class="tbl"><table>
+            <tr><th>기간</th><th>건수</th><th>글에서 첫 커밋까지 중앙값 (범위)</th><th>짝지은 방법</th></tr>
+            <tr><td>5~9월 (루비 전)</td><td>11</td><td>약 25시간 (1.7시간 ~ 약 10일)</td><td class="src">디스코드 요청 스레드의 글과 내용이 같은 커밋 메시지</td></tr>
+            <tr><td>10-03~10-10 (도입 초기)</td><td>12</td><td>89분 (11분 ~ 4시간)</td><td class="src">시트에 적힌 디스코드 글 시각과 내용이 같은 커밋</td></tr>
+            <tr><td>11-23~12-03 (디스코드 호출)</td><td>14</td><td><b>19분</b> (3.4분 ~ 약 19시간)</td><td class="src">루비 보고 글에 인용된 커밋 해시</td></tr>
+          </table></div>
+          <p>11월 23일부터 12월 3일까지 팀원 4명이 15건을 불렀습니다. 이 흐름의 커밋은 게임 19개·데이터 12개로, 같은 기간 제 커밋의 3분의 2쯤입니다. git revert로 되돌린 것은 없습니다. 보고 글의 잘못된 용어를 정정한 것이 1건 있었습니다.</p>
+          <details class="ev"><summary>근거와 세는 법</summary><div class="evbody">답장을 포함해 루비가 받은 글은 27차례이고, 그중 4차례는 제 글이 잡힌 것입니다. 새 커밋으로 이어진 14차례를 시간 비교에 썼습니다. 루비 전 커밋은 "."처럼 내용 없는 메시지가 많아 짝을 못 지은 건이 많습니다. 같은 기간 제 커밋은 게임 29, 데이터 17입니다.</div></details>
+          <figure><img src="../img/r5_team_flow.webp" alt="디스코드 호출 흐름과 대표 사례 네 건의 걸린 시간 표" width="1600" height="768" loading="lazy"><figcaption>디스코드 호출 흐름과 대표 사례.</figcaption></figure>
+          <p>팀원이 결과를 보고 고쳐 달라고 한 예입니다. 루비가 보상 표를 고쳐 보고하자 데이터 팀원이 이렇게 답했습니다.</p>
+          <blockquote>"1)단골은 제외해줘 2)의도가 맞아 3)그건 혹시 모르니 냅둬"<cite>데이터 팀원, 12-02</cite></blockquote>
+          <p>루비는 이 답에 따라 단골 몫 보상 18줄을 4.9분 뒤 되돌렸습니다.</p>
+          <h4>처음부터 완전 자동은 아니었습니다</h4>
+          <p>10월 3일에 다른 담당자 앞으로 온 오류 보고를 가져가 "고쳤다"고 답했는데, 원인이 다른 곳이었습니다. 이 일을 계기로 버그가 아닌 개선안은 담당자에게 먼저 제안하게 했습니다. 저를 멘션한 글만 받고, 글 올리는 채널도 세 곳으로 묶었습니다. 11월 23일에는 한 요청을 한 세션·최대 3차례로 제한했고, 루비 글에는 표시를 붙여 자기 글을 다시 받지 않게 했습니다.</p>
+        </div>
+      </div>
+
+      <div class="step" id="ruby-qa">
+        <div class="tag try"><span>별도 실험</span><h3>화면 인식 QA</h3></div>
+        <div class="body">
+          <h3>게임 창 여러 개 동시 자동 플레이는 따로 정리했습니다</h3>
+          <p>게임 창 8개를 동시에 자동 플레이한 실험(10월 11일~17일)입니다. 버그 후보 약 56건 중 커밋으로 고친 것은 약 7건이었고, 지금은 돌리지 않습니다. <a href="../qa.html">화면 인식 QA 실험 기록 보기 →</a></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag"><span>운영 구조</span><h3>숫자로 확인한 장치</h3></div>
+        <div class="body">
+          <h3>분야별 규칙과 시험으로 고른 장치</h3>
+          <p>규칙은 핵심과 8개 분야로 나눠 요청 분야의 규칙만 붙입니다. 이렇게 46k자를 17k자로 줄였지만, 지금은 핵심이 30.6k자로 다시 늘어 정리가 필요합니다.</p>
+          <div class="tbl"><table>
+            <tr><th>장치</th><th>시험</th><th>결과</th></tr>
+            <tr><td>기록 검색</td><td>지난 작업 찾기 26문항, 정답이 상위 3개 안에 든 수</td><td>글자+뜻 섞기(하이브리드 검색) 25(1위 21), 글자만(키워드 검색) 25(1위 20), 뜻만(임베딩 검색) 20(1위 15)</td></tr>
+            <tr><td>의도 파악 모델</td><td>최근 요청 8개에서 가리키는 대상을 맞게 짚은 수</td><td>하이쿠 5~6개, 소넷 8개. 소넷으로 바꿈(요청당 약 $0.013에서 $0.031)</td></tr>
+          </table></div>
+          <p>GPU 서버를 켜고, 돌린 뒤 결과를 받아 끄는 도구도 만들었습니다. RunPod MCP(에이전트가 외부 서비스를 쓰게 하는 연결 규격)도 여기에 씁니다. 도트 그리기 스킬은 <a href="#dnf">던전앤파이터와의 연결</a>에 정리했습니다.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag try"><span>접은 실험</span><h3>채점 오류</h3></div>
+        <div class="body">
+          <h3>25%에서 55%로 좋아 보였던 숫자를 버렸습니다</h3>
+          <p>"다음 요청 미리 짐작하기"는 짐작과 실제 다음 요청의 문장 벡터 닮음이 0.6을 넘는 비율로 쟀습니다. 그런데 짐작 없이 지난 요청의 평균만 내도 87%가 나왔습니다. 오퍼스가 같은 일인지 직접 채점하게 바꿔 다시 재니 하이쿠 12%, 소넷 18%였습니다. 작은 신경망으로 짐작을 고치는 효과는 아무 요청이나 덧붙였을 때와 같아서 껐습니다.</p>
+          <div class="tbl"><table>
+            <tr><th>실험</th><th>지표와 결과</th><th>결정</th></tr>
+            <tr><td>사용자 수정 내역에서 교훈 뽑기</td><td>요청 해석 점수(0~2) 평균이 수정 사례 40건에서 0.72에서 0.68. 교훈과 무관한 요청도 비슷하게 움직여 잡음 수준</td><td class="fail">연결 안 함</td></tr>
+            <tr><td>그림 글자 PL-1</td><td>Claude가 격자 글자로 설계하고 그림 모델이 그린 뒤 다시 읽은 칸 일치율 0.31. 기준 0.40의 0.78배로 사전 합격선 0.8배에 못 미침</td><td class="fail">1단계 뒤 접음</td></tr>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag"><span>판단</span><h3>사람 승인 지점</h3></div>
+        <div class="body">
+          <h3>무엇을 자동으로 하고 어디서 멈출지</h3>
+          <p>고친 뒤에는 같은 상황을 게임에서 재현해 확인하고, 그 장면을 남긴 다음에 커밋합니다.</p>
+          <div class="tbl"><table>
+            <tr><th>지점</th><th>규칙</th></tr>
+            <tr><td>되돌리기 어려운 일</td><td>보내기, 지울 대상을 골라야 하는 삭제, 다른 사람 담당 일, 돈 드는 일은 추천안을 붙여 먼저 물음</td></tr>
+            <tr><td>커밋·푸시</td><td>디스코드 호출로 받은 일은 제 작업 브랜치에만, 그 요청의 변경만 커밋·푸시. 원격에 남의 새 커밋이 있어 충돌하면 푸시하지 않고 알림</td></tr>
+            <tr><td>실험·학습</td><td>가설·기준선·합격선·그만두기 규칙·라이선스·비용을 적은 계획서를 보여 승인받은 뒤 실행</td></tr>
+            <tr><td>개선안</td><td>버그가 아닌 개선은 고치지 않고 담당자에게 먼저 제안</td></tr>
+            <tr><td>스스로 일 찾기</td><td>10분 넘게 조용하면 남은 일 하나를 골라 직접 함. 하루 3번, 사이에 2시간. 푸시, 다른 프로젝트 커밋, 보내기, 삭제는 금지</td></tr>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag learn"><span>배운 점</span><h3>남긴 규칙</h3></div>
+        <div class="body">
+          <h3>채점·범위를 정하는 법</h3>
+          <ul class="clean">
+            <li>채점 방식부터 의심합니다. 짐작 없는 기준선이 87%였던 일이 계기입니다.</li>
+            <li>자동 반영의 범위는 남의 담당 보고를 잘못 고친 사고 뒤에 정했습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="tag problem"><span>한계</span><h3>남은 문제</h3></div>
+        <div class="body">
+          <h3>한계와 다음 단계</h3>
+          <ul class="clean">
+            <li>QA 후보를 사람이 판정한 기록이 없어 정확한 오탐률을 모릅니다. 다음에는 후보마다 맞음·틀림을 남겨 하이쿠 판단을 고칠 생각입니다.</li>
+            <li>QA가 대부분 1일차에 머물러 뒤쪽 콘텐츠는 범위 밖입니다. 중간 세이브에서 시작하는 QA가 필요합니다.</li>
+            <li>요청 시간 비교는 표본이 11~14건입니다. 루비가 꺼져 있으면 반영이 크게 늦어집니다(최대 약 19시간).</li>
+          </ul>
+          <details class="more"><summary>숫자 요약 그림</summary><div class="in">
+            <figure><img src="../img/r4_numbers.webp" alt="루비 성과 숫자 여덟 칸 요약" width="1600" height="629" loading="lazy"><figcaption>10-03~12-03 요청 기록, 디스코드 글 시각, git 기록, QA 실행 로그에서 직접 센 값입니다. 요청 기록 약 7,000건은 10월 3일부터 루비가 받은 요청 수입니다.</figcaption></figure>
+          </div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 던전앤파이터와의 연결 ===================== -->
+<section class="proj" id="dnf">
+  <div class="wrap">
+    <div class="no">지원 직무와의 연결</div>
+    <h2>던전앤파이터 도트 작업과의 연결</h2>
+    <!-- 던전앤파이터 플레이 경험 자리: 플레이 기간, 주 캐릭터, 인상 깊은 콘텐츠·도트 연출 한 가지를 3~4줄로 여기에 넣는다. -->
+    <p>공고의 팀 소개에는 "현업과 협업하여 제작 과정 자체를 설계하며, 작업 순서와 AI 및 사람의 역할을 정의하고 결과물을 검증하는 데 필요한 도구를 직접 개발합니다"라는 문장이 있습니다. 스파인 작업에서 제가 한 일이 그 형태였습니다.</p>
+    <div class="factors">
+      <div class="factor">
+        <h4>옮겨지는 것</h4>
+        <ul>
+          <li>분해, 생성, 수치 검사, 사람 승인 가운데 어느 단계를 AI에 맡기고 어디서 사람이 멈춰 세울지 정하는 틀</li>
+          <li>합격선을 먼저 정하고 결과로 판정하는 검증 방식.</li>
+          <li>모델·데이터 라이선스를 쓰기 전에 확인하는 절차</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>달라지는 것</h4>
+        <ul>
+          <li>스파인은 파츠를 뼈로 움직이고, 도트 애니는 프레임마다 그림을 바꾸는 방식이 중심입니다. 파츠 분해보다 프레임 생성과 정리가 핵심 단계가 됩니다.</li>
+          <li>던전앤파이터 몬스터팀은 공개 인터뷰에서 "큰 원화 그림을 작은 도트로 표현하는 것이 가장 어려운 점"이라고 밝혔습니다(<a href="https://newstomato.com/ReadNews.aspx?no=981403" target="_blank" rel="noopener">게임인사이더·뉴스토마토, 2020</a>). 생성 그림을 작은 해상도와 정해진 팔레트로 옮기는 단계와 그 결과를 재는 지표가 새로 필요합니다.</li>
+        </ul>
+      </div>
+      <div class="factor">
+        <h4>연결 고리로 해 본 것</h4>
+        <ul>
+          <li>로컬 Z-Image로 도트 마녀 흉상을 직접 만들어 같은 파이프라인에 넣었습니다. 파츠·뼈·애니까지 이어졌지만, 뼈로 움직인 결과라 프레임 단위 도트 애니와는 다릅니다.</li>
+          <li>도트 그리기 스킬: Claude가 픽셀 좌표 대신 도형·관절·빛으로 적으면 도구가 칠·명암·외곽선을 정리합니다. 매 라운드 8배 확대·실루엣·흑백·뒤집기 검사 시트를 보고 최대 3번 고칩니다. 이 절차를 Claude Code 스킬로 만들었습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="ev"><summary>도트 마녀 흉상 결과 보기</summary><div class="evbody"><img src="../img/s_witch_old.webp" alt="로컬 Z-Image로 만든 도트 마녀 흉상의 파츠 시트와 애니 프레임" loading="lazy"></div></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>원문</b> 이 사이트는 노션 포트폴리오를 바탕으로 만들었습니다. <a href="https://app.notion.com/p/42ada2f6535981079173f2b9bfa6f7ce" target="_blank" rel="noopener">스파인 자동화 파이프라인</a> · <a href="https://app.notion.com/p/42bda2f65359812db40ae1a7e7a12456" target="_blank" rel="noopener">적용 사례: 식재료 엔티티</a> · <a href="https://app.notion.com/p/42ada2f6535981a490c8fb14ec1f1b98" target="_blank" rel="noopener">루비</a> · <a href="https://app.notion.com/p/AI-12-02-42ada2f6535981cda93ccf1dfa4062d3" target="_blank" rel="noopener">개발 일지</a></p>
+    <p><b>그림</b> 결과·근거 그림은 모두 실제 파이프라인 렌더, 작업 로그와 git 기록으로 만든 도표입니다. 첫 화면과 절 머리의 그림 4장만 AI로 생성한 일러스트(Grok)이며 그림마다 표시했습니다.</p>
+    <p><b>숫자</b> 날짜는 모두 2026년입니다. 체감·전언 값은 그렇게 표시했고, 측정값과 나누어 배수로 말하지 않았습니다.</p>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-label="그림 크게 보기"><img alt=""></div>
+<script src="main.js"></script>
+</body>
+</html>
